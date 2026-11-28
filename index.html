@@ -3,194 +3,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#059669">
-<title>بازارا — شهرت را زندگی کن</title>
+<meta name="theme-color" content="#0f172a">
+<title>بازارا — کشف شهر، کشف بهترین‌ها</title>
 <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
-  body { font-family: Vazirmatn, sans-serif; margin: 0; padding: 0; background-color: #f8fafc; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  body { font-family: Vazirmatn, sans-serif; margin: 0; padding: 0; background-color: #0b0f19; color: #f8fafc; overflow-x: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
   .line2{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-  #map { height: 55vh; width: 100%; border-radius: 1rem; z-index: 1; }
+  .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease; }
+  .tab-content.active { display: block; opacity: 1; }
+  #map { height: 60vh; width: 100%; border-radius: 1.5rem; z-index: 1; border: 2px solid #8b5cf6; }
   .safe-header { padding-top: max(0.5rem, env(safe-area-inset-top)); }
   .safe-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+  .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(139, 92, 246, 0.3); }
+  .neon-shadow { box-shadow: 0 0 15px rgba(139, 92, 246, 0.5); }
+  .gradient-text { background: linear-gradient(to right, #a78bfa, #f472b6); -webkit-background-clip: text; color: transparent; }
   .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .feed-container { height: calc(100vh - 160px); overflow-y: auto; scroll-snap-type: y mandatory; }
+  .feed-item { height: 90%; scroll-snap-align: start; position: relative; margin-bottom: 1rem; border-radius: 1.5rem; overflow: hidden; }
 </style>
 </head>
-<body class="text-neutral-800">
+<body class="pb-24">
 
 <!-- هدر -->
-<header class="sticky top-0 z-40 bg-white border-b border-neutral-200 safe-header shadow-sm">
-  <div class="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-    <div class="flex items-center gap-2">
-      <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white grid place-items-center font-bold shadow-lg">ب</div>
-      <span class="font-bold text-lg tracking-tight">بازارا</span>
+<header class="sticky top-0 z-40 glass safe-header shadow-lg">
+  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 text-white grid place-items-center font-bold text-xl neon-shadow">ب</div>
+      <div>
+        <h1 class="font-bold text-sm tracking-tight text-white">بازارا</h1>
+        <p class="text-[10px] text-purple-300">کشف شهر، کشف بهترین‌ها</p>
+      </div>
     </div>
     <div class="flex items-center gap-2">
-      <button onclick="openCopilot()" class="text-[10px] bg-indigo-600 text-white px-2 py-1 rounded-lg font-bold">🚀 Copilot</button>
-      <select id="citySelect" onchange="renderHome()" class="text-xs border border-neutral-200 bg-neutral-50 rounded-lg p-1 outline-none">
-        <option value="tehran">تهران</option>
-        <option value="shiraz">شیراز</option>
-      </select>
+      <button onclick="openCopilot()" class="text-[10px] bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-3 py-2 rounded-xl font-bold shadow-lg shadow-purple-500/30">🚀 Copilot</button>
+      <button onclick="showToast('زبان تغییر کرد (شبیه‌سازی)')" class="w-8 h-8 rounded-full glass flex items-center justify-center text-xs">EN</button>
     </div>
   </div>
 </header>
 
-<main class="max-w-5xl mx-auto pb-24">
+<main class="max-w-5xl mx-auto pb-6">
 
   <!-- تب خانه -->
   <div id="tab-home" class="tab-content active px-4 pt-4">
-    <!-- شعار اصلی -->
-    <div class="text-center mb-6 mt-2">
-      <h1 class="text-2xl font-extrabold text-neutral-800">شهرت را زندگی کن، دوباره کشف کن</h1>
-      <p class="text-xs text-neutral-500 mt-1">راهنمای هوشمند کسب‌وکارهای شهر</p>
-    </div>
-
-    <!-- جستجو -->
+    <!-- شعار و سرچ -->
+    <h1 class="text-2xl font-extrabold text-center mb-4 gradient-text">شهرت را زندگی کن، دوباره کشف کن</h1>
     <div class="relative mb-6">
-      <input id="searchInput" oninput="renderHome()" placeholder="دنبال چی می‌گردی؟" class="w-full bg-white border border-neutral-200 rounded-xl py-3 px-10 text-sm shadow-sm outline-none focus:ring-2 focus:ring-emerald-500">
-      <span class="absolute left-3 top-3 text-neutral-400">🔍</span>
+      <input id="searchInput" oninput="renderHome()" placeholder="جستجوی مفهومی: مثلاً کافه دنج برای کار..." class="w-full glass rounded-2xl py-4 px-12 text-sm text-white outline-none focus:ring-2 focus:ring-purple-500 shadow-xl">
+      <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-purple-400"></i>
+      <button onclick="showToast('جستجوی صوتی فعال شد')" class="absolute left-2 top-2 w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center"><i class="fa-solid fa-microphone"></i></button>
     </div>
 
-    <!-- دسته‌بندی‌ها (برگشت!) -->
+    <!-- 16 دسته‌بندی کامل -->
     <div class="flex items-center justify-between mb-3">
-      <h2 class="font-bold text-sm">دسته‌بندی‌ها</h2>
+      <h2 class="font-bold text-sm text-purple-200">دسته‌بندی‌ها</h2>
+      <button onclick="resetCat()" class="text-[10px] text-pink-400 font-bold">همه</button>
     </div>
     <div id="cats-grid" class="grid grid-cols-4 gap-2 mb-6"></div>
 
-    <!-- لیست و دکمه مقایسه -->
+    <!-- لیست کسب‌وکارها -->
     <div class="flex items-center justify-between mb-3">
-      <h2 id="home-title" class="font-bold text-sm">کسب‌وکارها</h2>
-      <button onclick="openCompareModal()" id="compare-btn" class="hidden text-[10px] bg-amber-500 text-white px-3 py-1.5 rounded-lg font-bold shadow-md">مقایسه (0)</button>
+      <h2 id="home-title" class="font-bold text-sm text-purple-200">کشف‌های امروز</h2>
+      <button onclick="openCompareModal()" id="compare-btn" class="hidden text-[10px] bg-gradient-to-r from-amber-500 to-orange-500 text-white px-3 py-1.5 rounded-lg font-bold shadow-lg">مقایسه (0)</button>
     </div>
-    <div id="biz-list" class="grid gap-4 md:grid-cols-2"></div>
+    <div id="biz-list" class="grid gap-4"></div>
   </div>
 
-  <!-- تب نقشه -->
+  <!-- تب نقشه (Radar) -->
   <div id="tab-map" class="tab-content px-4 pt-4">
-    <h2 class="font-bold text-lg mb-3">رادار فرصت‌ها</h2>
-    <div id="map" class="shadow-lg border border-neutral-200"></div>
+    <h2 class="font-bold text-lg mb-3 text-white"><i class="fa-solid fa-satellite-dish text-purple-400 ml-2"></i> رادار فرصت‌ها</h2>
+    <div id="map" class="shadow-2xl"></div>
+    <div class="mt-4 glass p-4 rounded-2xl">
+      <h3 class="font-bold text-sm mb-2 text-emerald-400">📍 در شعاع ۱ کیلومتری شما:</h3>
+      <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+        <div class="min-w-[140px] bg-red-500/20 border border-red-500/50 p-3 rounded-xl"><p class="font-bold text-xs text-red-300">تخفیف ۲۰٪</p><p class="text-[10px] text-neutral-400 mt-1">کافه راز</p></div>
+        <div class="min-w-[140px] bg-amber-500/20 border border-amber-500/50 p-3 rounded-xl"><p class="font-bold text-xs text-amber-300">تازه افتتاح‌شده</p><p class="text-[10px] text-neutral-400 mt-1">پیتزا آتش</p></div>
+      </div>
+    </div>
   </div>
 
-  <!-- تب دستیار -->
-  <div id="tab-ai" class="tab-content px-4 pt-4 flex flex-col h-[calc(100vh-140px)]">
-    <div class="flex items-center gap-2 mb-4 bg-emerald-50 p-3 rounded-2xl border border-emerald-100">
-      <div class="w-10 h-10 bg-emerald-600 text-white rounded-full flex items-center justify-center text-xl">🤖</div>
+  <!-- تب دستیار (AI) -->
+  <div id="tab-ai" class="tab-content px-4 pt-4 flex flex-col h-[calc(100vh-120px)]">
+    <div class="flex items-center gap-3 mb-4 glass p-3 rounded-2xl">
+      <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full flex items-center justify-center text-2xl shadow-lg">🤖</div>
       <div>
-        <h2 class="font-bold text-sm">دستیار هوشمند بازارا</h2>
-        <p class="text-[10px] text-emerald-700">تطبیق هوشمند، جستجوی مفهومی</p>
+        <h2 class="font-bold text-sm text-white">دستیار همه‌فن‌حریف</h2>
+        <p class="text-[10px] text-purple-300">تطبیق هوشمند، مشاوره خرید و چندزبانه</p>
       </div>
     </div>
-    <div id="chat-box" class="flex-1 bg-white rounded-2xl border border-neutral-200 p-4 overflow-y-auto flex flex-col gap-3">
-      <div class="bg-emerald-50 text-emerald-800 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">
-        سلام! من دستیار بازارا هستم. نیازت رو بگو تا بهترین رو پیدا کنم.
+    <div id="chat-box" class="flex-1 glass rounded-2xl p-4 overflow-y-auto flex flex-col gap-3 mb-2">
+      <div class="bg-purple-900/50 border border-purple-500/30 text-purple-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">
+        سلام! من دستیار بازارا هستم. می‌تونم برات لیست خرید بسازم، بهترین‌ها رو پیدا کنم یا مقایسه کنم. چی نیاز داری؟
       </div>
     </div>
-    <div class="mt-3 flex gap-2">
-      <input id="aiInput" placeholder="مثلاً: کافه دنج..." class="flex-1 border border-neutral-200 bg-neutral-50 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
-      <button onclick="askAI()" class="bg-emerald-600 text-white px-5 rounded-xl font-bold">ارسال</button>
+    <div class="flex gap-2">
+      <input id="aiInput" placeholder="مثلاً: برای خونه جدید مبل و پرده می‌خوام..." class="flex-1 glass rounded-xl px-4 py-3 text-sm text-white outline-none focus:ring-2 focus:ring-purple-500">
+      <button onclick="askAI()" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 rounded-xl font-bold shadow-lg shadow-purple-500/30"><i class="fa-solid fa-paper-plane"></i></button>
     </div>
   </div>
 
-  <!-- تب پروفایل -->
-  <div id="tab-profile" class="tab-content px-4 pt-4">
-    <div class="bg-gradient-to-br from-emerald-600 to-teal-700 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden mb-4">
-      <div class="flex items-center gap-4 relative z-10">
-        <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-3xl border border-white/30">👤</div>
+  <!-- تب فید (Feed / TikTok Style) -->
+  <div id="tab-feed" class="tab-content pt-2">
+    <div class="feed-container px-4">
+      <div id="feed-list"></div>
+    </div>
+  </div>
+
+  <!-- تب کیف پول (Loyalty) -->
+  <div id="tab-wallet" class="tab-content px-4 pt-4">
+    <div class="bg-gradient-to-br from-purple-800 to-indigo-900 rounded-3xl p-6 text-white shadow-2xl relative overflow-hidden mb-4 border border-purple-500/30">
+      <div class="absolute -right-10 -top-10 w-40 h-40 bg-pink-500/20 rounded-full blur-2xl"></div>
+      <div class="flex justify-between items-start mb-6">
         <div>
-          <h2 class="font-bold text-lg">کاربر بازارا</h2>
-          <p class="text-xs text-emerald-100">کیف پول وفاداری</p>
+          <p class="text-xs text-purple-200">کیف پول وفاداری (Universal Loyalty)</p>
+          <h2 class="font-extrabold text-3xl mt-2"><span id="wallet-score">۰</span> <span class="text-sm font-normal text-purple-300">امتیاز</span></h2>
         </div>
+        <div class="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center text-2xl border border-white/20">💎</div>
       </div>
-      <div class="mt-4 bg-white/10 rounded-2xl p-4 flex justify-between items-center relative z-10 border border-white/20">
-        <p class="font-bold text-2xl"><span id="wallet-score">۰</span> <span class="text-sm font-normal">امتیاز</span></p>
-        <button onclick="showToast('به زودی')" class="bg-white text-emerald-700 px-4 py-2 rounded-xl text-xs font-bold">استفاده</button>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="showToast('تبدیل امتیاز به تخفیف')" class="bg-white text-purple-900 py-2 rounded-xl text-xs font-bold">استفاده از امتیاز</button>
+        <button onclick="showToast('کد دعوت کپی شد!')" class="bg-purple-500/30 border border-purple-400/50 text-white py-2 rounded-xl text-xs font-bold">دعوت دوستان (+۱۰۰)</button>
+      </div>
+    </div>
+    
+    <h3 class="font-bold text-sm text-purple-200 mb-3">ماموریت‌های روزانه</h3>
+    <div class="space-y-2">
+      <div class="glass p-3 rounded-xl flex justify-between items-center">
+        <div class="flex items-center gap-3"><div class="w-8 h-8 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center"><i class="fa-solid fa-check"></i></div><p class="text-xs text-white">یک کسب‌وکار جدید را لایک کنید</p></div>
+        <span class="text-[10px] bg-emerald-500 text-white px-2 py-1 rounded-lg">+۱۰</span>
+      </div>
+      <div class="glass p-3 rounded-xl flex justify-between items-center opacity-50">
+        <div class="flex items-center gap-3"><div class="w-8 h-8 bg-neutral-500/20 text-neutral-400 rounded-full flex items-center justify-center"><i class="fa-solid fa-lock"></i></div><p class="text-xs text-white">از طریق اپ رزرو کنید</p></div>
+        <span class="text-[10px] bg-neutral-600 text-white px-2 py-1 rounded-lg">+۵۰</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- تب پروفایل کاربر -->
+  <div id="tab-profile" class="tab-content px-4 pt-4">
+    <div class="flex items-center gap-4 mb-6">
+      <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-500 rounded-full flex items-center justify-center text-3xl shadow-lg">👤</div>
+      <div>
+        <h2 class="font-bold text-lg text-white">کاربر بازارا</h2>
+        <p class="text-xs text-purple-300">سطح: الماسی 💎</p>
       </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-3 mb-4">
-      <button onclick="showToast('لینک دعوت کپی شد!')" class="bg-indigo-50 p-4 rounded-2xl flex flex-col items-center gap-2 border border-indigo-100">
-        <span class="text-2xl">🎁</span><span class="text-xs font-bold text-indigo-800">دعوت دوستان</span>
-      </button>
-      <button onclick="showToast('لیست‌های اشتراکی')" class="bg-amber-50 p-4 rounded-2xl flex flex-col items-center gap-2 border border-amber-100">
-        <span class="text-2xl">📋</span><span class="text-xs font-bold text-amber-800">لیست‌های من</span>
-      </button>
+    <h3 class="font-bold text-sm text-purple-200 mb-3">لیست‌های اشتراکی من (Viral Growth)</h3>
+    <div class="flex gap-2 overflow-x-auto pb-4 scrollbar-hide">
+      <div class="min-w-[120px] glass p-3 rounded-xl text-center border-t-2 border-t-pink-500">
+        <p class="font-bold text-xs text-white">کافه‌های دنج</p>
+        <p class="text-[10px] text-neutral-400 mt-1">۱۲ مکان</p>
+      </div>
+      <div class="min-w-[120px] glass p-3 rounded-xl text-center border-t-2 border-t-purple-500">
+        <p class="font-bold text-xs text-white">بهترین رستوران‌ها</p>
+        <p class="text-[10px] text-neutral-400 mt-1">۸ مکان</p>
+      </div>
     </div>
 
-    <div class="bg-white rounded-2xl shadow-sm border border-neutral-100 overflow-hidden mb-4">
-      <div class="p-4 border-b border-neutral-100 font-bold text-sm bg-neutral-50 flex justify-between">
-        <span>علاقه‌مندی‌ها</span>
-        <span id="saved-count" class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">۰</span>
+    <div class="glass rounded-2xl overflow-hidden mb-4">
+      <div class="p-4 border-b border-purple-500/20 font-bold text-sm flex justify-between bg-purple-900/30">
+        <span class="text-white"><i class="fa-solid fa-heart text-red-500 ml-1"></i> علاقه‌مندی‌ها</span>
+        <span id="saved-count" class="bg-purple-500 text-white px-2 py-0.5 rounded-full text-[10px]">۰</span>
       </div>
       <div id="saved-list" class="p-4 text-center text-neutral-400 text-xs">هنوز چیزی ذخیره نکرده‌اید.</div>
     </div>
+
+    <button onclick="openRequestMarket()" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4 rounded-2xl text-sm font-bold shadow-lg mb-2">📢 بازار درخواست (Request Marketplace)</button>
+    <button onclick="showToast('تجربه شما با برچسب خرید تایید شده ثبت می‌شود')" class="w-full glass text-purple-200 py-3 rounded-2xl text-xs font-bold">✍️ ثبت تجربه واقعی مشتری</button>
   </div>
 
 </main>
 
-<!-- منوی پایین -->
-<nav class="fixed bottom-0 inset-x-0 bg-white border-t border-neutral-200 z-40 safe-nav shadow-[0_-5px_15px_rgba(0,0,0,0.05)]">
-  <div class="max-w-5xl mx-auto grid grid-cols-4 text-[10px] font-medium text-neutral-500">
-    <button onclick="switchTab('home', this)" class="nav-btn py-2 flex flex-col items-center gap-1 text-emerald-600"><span class="text-xl">🏠</span>خانه</button>
-    <button onclick="switchTab('map', this)" class="nav-btn py-2 flex flex-col items-center gap-1"><span class="text-xl">📍</span>نقشه</button>
-    <button onclick="switchTab('ai', this)" class="nav-btn py-2 flex flex-col items-center gap-1"><span class="text-xl">🤖</span>دستیار</button>
-    <button onclick="switchTab('profile', this)" class="nav-btn py-2 flex flex-col items-center gap-1"><span class="text-xl">👤</span>پروفایل</button>
+<!-- منوی پایین 6 گزینه‌ای با آیکون‌های حرفه‌ای -->
+<nav class="fixed bottom-0 inset-x-0 glass z-40 safe-nav shadow-[0_-10px_30px_rgba(0,0,0,0.5)] border-t border-purple-500/30">
+  <div class="max-w-5xl mx-auto grid grid-cols-6 text-[10px] font-medium text-neutral-400 py-2">
+    <button onclick="switchTab('home', this)" class="nav-btn flex flex-col items-center gap-1 transition-colors text-purple-400"><i class="fa-solid fa-house text-lg"></i><span>خانه</span></button>
+    <button onclick="switchTab('map', this)" class="nav-btn flex flex-col items-center gap-1 transition-colors"><i class="fa-solid fa-map-location-dot text-lg"></i><span>نقشه</span></button>
+    <button onclick="switchTab('ai', this)" class="nav-btn flex flex-col items-center gap-1 transition-colors relative">
+      <div class="absolute -top-4 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center shadow-lg shadow-pink-500/50 border-4 border-[#0b0f19]"><i class="fa-solid fa-robot text-white text-xl"></i></div>
+      <span class="mt-8">دستیار</span>
+    </button>
+    <button onclick="switchTab('feed', this)" class="nav-btn flex flex-col items-center gap-1 transition-colors"><i class="fa-solid fa-clapperboard text-lg"></i><span>کشف</span></button>
+    <button onclick="switchTab('wallet', this)" class="nav-btn flex flex-col items-center gap-1 transition-colors"><i class="fa-solid fa-wallet text-lg"></i><span>کیف پول</span></button>
+    <button onclick="switchTab('profile', this)" class="nav-btn flex flex-col items-center gap-1 transition-colors"><i class="fa-solid fa-user text-lg"></i><span>پروفایل</span></button>
   </div>
 </nav>
 
-<!-- مودال جزئیات -->
-<div id="detailModal" class="fixed inset-0 bg-black/70 z-50 hidden items-end md:items-center justify-center p-0 md:p-4" onclick="if(event.target===this)closeDetail()">
-  <div class="bg-white w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[95vh] overflow-y-auto" id="detailBody"></div>
+<!-- مودال جزئیات (Live Profile + 18 Ideas) -->
+<div id="detailModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-end md:items-center justify-center p-0 md:p-4" onclick="if(event.target===this)closeDetail()">
+  <div class="bg-[#0f172a] border border-purple-500/30 w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[95vh] overflow-y-auto" id="detailBody"></div>
 </div>
 
 <!-- مودال مقایسه -->
-<div id="compareModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeCompareModal()">
-  <div class="bg-white w-full max-w-3xl rounded-3xl p-6 max-h-[90vh] overflow-y-auto">
+<div id="compareModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeCompareModal()">
+  <div class="bg-[#0f172a] border border-purple-500/30 w-full max-w-3xl rounded-3xl p-6 max-h-[90vh] overflow-y-auto text-white">
     <div class="flex justify-between items-center mb-4">
-      <h2 class="font-bold text-lg">مقایسه هوشمند</h2>
-      <button onclick="closeCompareModal()" class="text-2xl">&times;</button>
+      <h2 class="font-bold text-lg"><i class="fa-solid fa-scale-balanced text-amber-400 ml-2"></i> مقایسه هوشمند</h2>
+      <button onclick="closeCompareModal()" class="text-neutral-400 hover:text-white text-2xl">&times;</button>
     </div>
     <div id="compareBody" class="overflow-x-auto"></div>
   </div>
 </div>
 
 <!-- مودال Copilot -->
-<div id="copilotModal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeCopilot()">
-  <div class="bg-neutral-900 text-white w-full max-w-md rounded-3xl p-6 shadow-2xl">
+<div id="copilotModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeCopilot()">
+  <div class="bg-gradient-to-br from-[#1e1b4b] to-[#0f172a] border border-indigo-500/50 w-full max-w-md rounded-3xl p-6 shadow-2xl relative">
     <div class="flex justify-between items-center mb-6">
-      <h2 class="font-bold text-lg">🚀 Growth Copilot</h2>
+      <h2 class="font-bold text-lg text-white"><i class="fa-solid fa-rocket text-indigo-400 ml-2"></i> Growth Copilot</h2>
       <button onclick="closeCopilot()" class="text-neutral-400 text-2xl">&times;</button>
     </div>
+    <p class="text-xs text-neutral-400 mb-4">دستیار رشد اختصاصی برای صاحبان کسب‌وکار</p>
     <div class="space-y-3">
-      <div class="bg-neutral-800 p-3 rounded-xl border border-neutral-700">
-        <p class="text-xs text-emerald-400 mb-1">📈 تحلیل بازدید</p>
-        <p class="text-sm">بازدید شما ۱۵٪ افزایش داشته است.</p>
+      <div class="bg-black/30 p-4 rounded-xl border border-indigo-500/30">
+        <p class="text-xs text-indigo-300 mb-1"><i class="fa-solid fa-chart-line"></i> تحلیل بازدید</p>
+        <p class="text-sm text-white">بازدید شما ۱۵٪ افزایش داشته، اما نرخ تماس ۵٪ کاهش یافته.</p>
       </div>
-      <div class="bg-neutral-800 p-3 rounded-xl border border-neutral-700">
-        <p class="text-xs text-amber-400 mb-1">💡 پیشنهاد هوشمند</p>
-        <p class="text-sm">۳۰٪ کاربران به دنبال "فضای دنج" هستند. عکس‌های داخلی را آپدیت کنید.</p>
+      <div class="bg-black/30 p-4 rounded-xl border border-emerald-500/30">
+        <p class="text-xs text-emerald-300 mb-1"><i class="fa-solid fa-lightbulb"></i> پیشنهاد هوشمند</p>
+        <p class="text-sm text-white">۳۰٪ کاربران به دنبال "فضای دنج" هستند. عکس‌های داخلی را آپدیت کنید.</p>
       </div>
     </div>
   </div>
 </div>
 
+<!-- مودال بازار درخواست -->
+<div id="requestModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4" onclick="if(event.target===this)closeRequest()">
+  <div class="bg-[#0f172a] border border-purple-500/30 w-full max-w-md rounded-3xl p-6 text-white">
+    <h2 class="font-bold text-lg mb-2">📢 بازار درخواست (Reverse Marketplace)</h2>
+    <p class="text-xs text-neutral-400 mb-4">نیازت رو بنویس تا کسبه بهت پیشنهاد قیمت بدن!</p>
+    <textarea id="reqInput" placeholder="مثلاً: یک سالن زیبایی با خدمات VIP تا سقف ۲ میلیون..." class="w-full bg-black/30 border border-purple-500/30 rounded-xl p-3 text-sm text-white outline-none mb-3 h-24"></textarea>
+    <button onclick="submitRequest()" class="w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-xl font-bold shadow-lg">ثبت درخواست</button>
+  </div>
+</div>
+
 <script>
+// 16 دسته‌بندی کامل
 const CATS = [
-  {id:'food', name:'غذا و نوشیدنی', icon:'🍽️'}, {id:'beauty', name:'زیبایی', icon:'💇'},
-  {id:'shopping', name:'خرید', icon:'🛒'}, {id:'health', name:'سلامت', icon:'💊'},
-  {id:'repair', name:'تعمیرات', icon:'🔧'}, {id:'auto', name:'خودرو', icon:'🚗'},
-  {id:'fitness', name:'ورزش', icon:'💪'}, {id:'education', name:'آموزش', icon:'📚'},
+  {id:'food', name:'رستوران و کافه', icon:'fa-burger', color:'text-orange-400'},
+  {id:'beauty', name:'زیبایی و آرایش', icon:'fa-scissors', color:'text-pink-400'},
+  {id:'health', name:'سلامت و پزشکی', icon:'fa-stethoscope', color:'text-emerald-400'},
+  {id:'auto', name:'خودرو', icon:'fa-car', color:'text-blue-400'},
+  {id:'home', name:'خدمات منزل', icon:'fa-wrench', color:'text-amber-400'},
+  {id:'shop', name:'خرید و فروشگاه', icon:'fa-bag-shopping', color:'text-purple-400'},
+  {id:'edu', name:'آموزش', icon:'fa-book', color:'text-red-400'},
+  {id:'sport', name:'ورزش و تناسب', icon:'fa-dumbbell', color:'text-cyan-400'},
+  {id:'travel', name:'سفر و اقامت', icon:'fa-plane', color:'text-indigo-400'},
+  {id:'tech', name:'کامپیوتر و موبایل', icon:'fa-laptop', color:'text-slate-400'},
+  {id:'pets', name:'حیوانات خانگی', icon:'fa-paw', color:'text-yellow-400'},
+  {id:'fashion', name:'پوشاک و مد', icon:'fa-shirt', color:'text-rose-400'},
+  {id:'art', name:'هنر و سرگرمی', icon:'fa-palette', color:'text-fuchsia-400'},
+  {id:'legal', name:'حقوقی و مالی', icon:'fa-scale-balanced', color:'text-teal-400'},
+  {id:'realestate', name:'املاک', icon:'fa-building', color:'text-lime-400'},
+  {id:'agri', name:'کشاورزی و عمده', icon:'fa-wheat-awn', color:'text-green-500'}
 ];
 
+// دیتای غنی با تگ و DNA
 const BIZ = [
-  {id:1, name:'کافه راز', city:'tehran', cat:'food', area:'زعفرانیه', lat:35.799, lng:51.415, rating:4.8, trust:98, price:'لوکس', tags:['دنج','رمانتیک'], desc:'کافه دنج با فضای کار', img:'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&h=400&fit=crop', plan:'premium', dna:['محیط آرام', 'قهوه تخصصی']},
-  {id:2, name:'رستوران شمشیری', city:'tehran', cat:'food', area:'تجریش', lat:35.805, lng:51.433, rating:4.5, trust:92, price:'متوسط', tags:['سنتی','خانوادگی'], desc:'غذای سنتی ایرانی', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=400&fit=crop', plan:'pro', dna:['کیفیت پایدار']},
-  {id:3, name:'دندانپزشکی احمدی', city:'tehran', cat:'health', area:'سعادت آباد', lat:35.780, lng:51.380, rating:4.9, trust:99, price:'لوکس', tags:['ایمپلنت'], desc:'دندانپزشکی زیبایی', img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=400&fit=crop', plan:'premium', dna:['تجهیزات مدرن']},
-  {id:11, name:'کافه ونیز', city:'shiraz', cat:'food', area:'معالی‌آباد', lat:29.620, lng:52.480, rating:4.7, trust:94, price:'متوسط', tags:['دنج','کیک'], desc:'کافه دنج', img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=400&fit=crop', plan:'premium', dna:['کیک خانگی']},
-  {id:14, name:'سالن زیبایی نیلا', city:'shiraz', cat:'beauty', area:'ستارخان', lat:29.600, lng:52.540, rating:4.9, trust:97, price:'لوکس', tags:['میکاپ'], desc:'میکاپ و پوست', img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=400&fit=crop', plan:'premium', dna:['مواد اورجینال']}
+  {id:1, name:'کافه راز', city:'tehran', cat:'food', area:'زعفرانیه', lat:35.799, lng:51.415, rating:4.8, trust:98, price:'لوکس', tags:['دنج','رمانتیک','فضای کار'], desc:'کافه دنج با فضای کار و قهوه تخصصی', img:'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&h=800&fit=crop', plan:'premium', dna:['تخصصی', 'محیط آرام', 'پاسخگویی سریع']},
+  {id:2, name:'رستوران شمشیری', city:'tehran', cat:'food', area:'تجریش', lat:35.805, lng:51.433, rating:4.5, trust:92, price:'متوسط', tags:['سنتی','خانوادگی'], desc:'غذای سنتی ایرانی در فضای دنج', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=800&fit=crop', plan:'pro', dna:['کیفیت پایدار', 'مناسب خانواده']},
+  {id:3, name:'دکتر احمدی (دندانپزشک)', city:'tehran', cat:'health', area:'سعادت آباد', lat:35.780, lng:51.380, rating:4.9, trust:99, price:'لوکس', tags:['ایمپلنت','VIP'], desc:'دندانپزشکی زیبایی و ایمپلنت', img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=800&fit=crop', plan:'premium', dna:['تجربه بالا', 'تجهیزات مدرن']},
+  {id:4, name:'سالن پریا', city:'tehran', cat:'beauty', area:'نیاوران', lat:35.815, lng:51.470, rating:4.7, trust:95, price:'متوسط', tags:['میکاپ','پوست'], desc:'خدمات تخصصی زیبایی بانوان', img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=800&fit=crop', plan:'pro', dna:['مواد اورجینال', 'مشاوره تخصصی']},
+  {id:5, name:'اتوسرویس برتر', city:'tehran', cat:'auto', area:'پونک', lat:35.750, lng:51.330, rating:4.4, trust:88, price:'متوسط', tags:['مکانیکی','تعمیر'], desc:'تعمیرات تخصصی خودروهای خارجی', img:'https://images.unsplash.com/photo-1613214149922-f1809c99c9a1?w=600&h=800&fit=crop', plan:'free', dna:['گارانتی خدمات']},
+  {id:6, name:'فست فود برگرلند', city:'shiraz', cat:'food', area:'زندیه', lat:29.610, lng:52.530, rating:4.3, trust:86, price:'اقتصادی', tags:['برگر','فست فود'], desc:'برگر دست‌ساز و سیب‌زمینی تازه', img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600&h=800&fit=crop', plan:'free', dna:['خمیر تازه']},
+  {id:7, name:'سالن زیبایی نیلا', city:'shiraz', cat:'beauty', area:'ستارخان', lat:29.600, lng:52.540, rating:4.9, trust:97, price:'لوکس', tags:['میکاپ','VIP'], desc:'میکاپ و پوست خانم‌ها', img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=800&fit=crop', plan:'premium', dna:['برند برتر']}
 ];
 
 let savedBiz = JSON.parse(localStorage.getItem('savedBiz')) || [];
@@ -201,54 +280,64 @@ let selectedCat = 'all';
 function switchTab(tabId, btn) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.getElementById('tab-' + tabId).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('text-emerald-600'); el.classList.add('text-neutral-500'); });
-  btn.classList.remove('text-neutral-500'); btn.classList.add('text-emerald-600');
+  document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('text-purple-400'); el.classList.add('text-neutral-400'); });
+  btn.classList.remove('text-neutral-400'); btn.classList.add('text-purple-400');
+  
   if (tabId === 'map') initMap();
   if (tabId === 'profile') renderProfile();
+  if (tabId === 'wallet') document.getElementById('wallet-score').textContent = walletScore;
+  if (tabId === 'feed') renderFeed();
 }
 
 function renderHome() {
-  const city = document.getElementById('citySelect').value;
-  const q = document.getElementById('searchInput').value.trim();
-  
   document.getElementById('cats-grid').innerHTML = CATS.map(c => `
-    <button onclick="selectedCat='${c.id}'; renderHome()" class="flex flex-col items-center gap-1 bg-white rounded-2xl p-2 shadow-sm border border-neutral-100 ${selectedCat===c.id?'ring-2 ring-emerald-500':''}">
-      <span class="text-xl">${c.icon}</span><span class="text-[10px] text-center">${c.name}</span>
+    <button onclick="selectedCat='${c.id}'; renderHome()" class="flex flex-col items-center gap-1 glass rounded-2xl p-2 shadow-sm ${selectedCat===c.id?'ring-2 ring-purple-500 bg-purple-500/20':''}">
+      <i class="fa-solid ${c.icon} text-xl ${c.color}"></i>
+      <span class="text-[9px] text-center text-white mt-1 leading-tight">${c.name}</span>
     </button>
   `).join('');
 
-  let items = BIZ.filter(b => b.city === city);
+  let items = BIZ;
   if (selectedCat !== 'all') items = items.filter(b => b.cat === selectedCat);
-  if (q) items = items.filter(b => (b.name+b.desc+b.tags.join(' ')+b.area).includes(q));
   
-  document.getElementById('home-title').textContent = selectedCat !== 'all' ? CATS.find(c=>c.id===selectedCat).name : 'کسب‌وکارها';
+  document.getElementById('home-title').textContent = selectedCat !== 'all' ? CATS.find(c=>c.id===selectedCat).name : 'کشف‌های امروز';
 
   document.getElementById('biz-list').innerHTML = items.map(b => `
-    <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-neutral-100 relative ${b.plan==='premium'?'ring-1 ring-amber-300':''}">
-      <div class="h-36 relative">
+    <div class="glass rounded-2xl overflow-hidden relative ${b.plan==='premium'?'border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]':''} mb-4">
+      <div class="h-48 relative">
         <img src="${b.img}" class="w-full h-full object-cover" onclick="openDetail(${b.id})">
-        <div class="absolute top-2 left-2 flex flex-col gap-1">
-          <button onclick="toggleSave(${b.id})" class="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-sm ${savedBiz.includes(b.id)?'text-red-500':'text-neutral-400'}">♥</button>
-          <button onclick="toggleCompare(${b.id})" class="w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-sm ${compareList.includes(b.id)?'text-emerald-600':'text-neutral-400'}">⚖️</button>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+        <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] px-2 py-1 rounded-full border border-emerald-500/50">
+          <i class="fa-solid fa-shield-check text-emerald-400 ml-1"></i> TrustScore: ${b.trust}%
+        </div>
+        <div class="absolute bottom-3 right-3">
+          <h3 class="font-bold text-lg text-white">${b.name}</h3>
+          <p class="text-[11px] text-neutral-300">${b.area} · ${b.price}</p>
         </div>
       </div>
-      <div class="p-3" onclick="openDetail(${b.id})">
-        <h3 class="font-bold text-sm">${b.name} ${b.trust > 95 ? '✔️' : ''}</h3>
-        <p class="text-[11px] text-neutral-500 line2 mt-1">${b.desc}</p>
+      <div class="p-3 flex justify-between items-center bg-[#0f172a]/80">
+        <div class="flex gap-2">
+          ${b.tags.slice(0,2).map(t=>`<span class="bg-purple-500/20 text-purple-300 text-[9px] px-2 py-0.5 rounded-lg border border-purple-500/30">${t}</span>`).join('')}
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleCompare(${b.id})" class="w-8 h-8 rounded-lg flex items-center justify-center border ${compareList.includes(b.id)?'bg-amber-500 text-white border-amber-500':'bg-neutral-800 text-neutral-400 border-neutral-700'}"><i class="fa-solid fa-scale-balanced text-sm"></i></button>
+          <button onclick="toggleSave(${b.id})" class="w-8 h-8 rounded-lg flex items-center justify-center border ${savedBiz.includes(b.id)?'bg-red-500 text-white border-red-500':'bg-neutral-800 text-neutral-400 border-neutral-700'}"><i class="fa-solid fa-heart text-sm"></i></button>
+          <button onclick="openDetail(${b.id})" class="bg-purple-600 text-white px-3 py-1 rounded-lg text-xs font-bold shadow-lg shadow-purple-500/30">مشاهده</button>
+        </div>
       </div>
     </div>
   `).join('');
 
   const btn = document.getElementById('compare-btn');
-  if (compareList.length >= 2) { btn.classList.remove('hidden'); btn.textContent = `مقایسه (${compareList.length})`; } 
+  if (compareList.length >= 2) { btn.classList.remove('hidden'); btn.textContent = `مقایسه هوشمند (${compareList.length})`; } 
   else { btn.classList.add('hidden'); }
 }
 
 function toggleSave(id) {
-  if (savedBiz.includes(id)) { savedBiz = savedBiz.filter(x => x !== id); walletScore -= 10; } 
+  if (savedBiz.includes(id)) { savedBiz = savedBiz.filter(x => x !== id); walletScore = Math.max(0, walletScore - 10); } 
   else { savedBiz.push(id); walletScore += 10; }
   localStorage.setItem('savedBiz', JSON.stringify(savedBiz)); localStorage.setItem('walletScore', walletScore);
-  renderHome(); showToast('علاقه‌مندی‌ها آپدیت شد');
+  renderHome(); showToast(savedBiz.includes(id) ? 'ذخیره شد (+۱۰ امتیاز)' : 'حذف شد');
 }
 
 function toggleCompare(id) {
@@ -260,11 +349,14 @@ function toggleCompare(id) {
 function openCompareModal() {
   const items = BIZ.filter(b => compareList.includes(b.id));
   let html = `<table class="w-full text-xs text-right border-collapse">
-    <tr class="bg-neutral-100"><th class="p-2 border">ویژگی</th>${items.map(b => `<th class="p-2 border">${b.name}</th>`).join('')}</tr>
-    <tr><td class="p-2 border font-bold">قیمت</td>${items.map(b => `<td class="p-2 border">${b.price}</td>`).join('')}</tr>
-    <tr><td class="p-2 border font-bold">اعتبار</td>${items.map(b => `<td class="p-2 border text-emerald-600 font-bold">${b.trust}%</td>`).join('')}</tr>
+    <tr class="bg-purple-900/50"><th class="p-3 border border-purple-500/30">ویژگی</th>${items.map(b => `<th class="p-3 border border-purple-500/30 text-white">${b.name}</th>`).join('')}</tr>
+    <tr><td class="p-3 border border-purple-500/30 font-bold text-neutral-300">قیمت</td>${items.map(b => `<td class="p-3 border border-purple-500/30">${b.price}</td>`).join('')}</tr>
+    <tr><td class="p-3 border border-purple-500/30 font-bold text-neutral-300">اعتبار</td>${items.map(b => `<td class="p-3 border border-purple-500/30 text-emerald-400 font-bold">${b.trust}%</td>`).join('')}</tr>
+    <tr><td class="p-3 border border-purple-500/30 font-bold text-neutral-300">تگ‌ها</td>${items.map(b => `<td class="p-3 border border-purple-500/30">${b.tags.join(' , ')}</td>`).join('')}</tr>
   </table>
-  <div class="mt-4 bg-emerald-50 p-3 rounded-lg text-xs text-emerald-800">پیشنهاد: اگر کیفیت مهم است، <b>${items.sort((a,b)=>b.trust-a.trust)[0].name}</b> بهتر است.</div>`;
+  <div class="mt-4 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-xl text-xs text-emerald-200 leading-relaxed">
+    <b>پیشنهاد هوشمند:</b> با توجه به داده‌ها، اگر کیفیت و اعتماد اولویت شماست، <b>${items.sort((a,b)=>b.trust-a.trust)[0].name}</b> مناسب‌ترین گزینه است.
+  </div>`;
   document.getElementById('compareBody').innerHTML = html;
   document.getElementById('compareModal').classList.remove('hidden'); document.getElementById('compareModal').classList.add('flex');
 }
@@ -273,58 +365,97 @@ function closeCompareModal() { document.getElementById('compareModal').classList
 function openDetail(id) {
   const b = BIZ.find(x => x.id === id);
   document.getElementById('detailBody').innerHTML = `
-    <div class="relative h-56">
+    <div class="relative h-64">
       <img src="${b.img}" class="w-full h-full object-cover">
-      <button onclick="closeDetail()" class="absolute top-3 left-3 w-9 h-9 bg-white/90 rounded-full text-lg">✕</button>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#0f172a] via-transparent to-transparent"></div>
+      <button onclick="closeDetail()" class="absolute top-4 left-4 w-9 h-9 bg-black/50 backdrop-blur rounded-full text-white"><i class="fa-solid fa-xmark"></i></button>
+      <div class="absolute bottom-4 right-4 text-white">
+        <h2 class="font-bold text-2xl">${b.name}</h2>
+        <p class="text-xs text-purple-300">${b.area} · ${b.price} · ⭐ ${b.rating}</p>
+      </div>
     </div>
-    <div class="p-5">
-      <h2 class="font-bold text-xl mb-1">${b.name}</h2>
-      <p class="text-xs text-neutral-500 mb-3">${b.area} · ${b.price} · ⭐ ${b.rating}</p>
-      <div class="bg-indigo-50 rounded-xl p-3 mb-4 text-xs text-indigo-800">🧬 DNA: ${b.dna.join(' , ')}</div>
-      <button onclick="showToast('درگاه پرداخت در نسخه بعدی')" class="w-full bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm mb-2">رزرو / خرید</button>
-      <button onclick="showToast('چت با کسب‌وکار')" class="w-full bg-blue-100 text-blue-700 py-3 rounded-xl font-bold text-sm">چت مستقیم</button>
+    <div class="p-5 text-white">
+      <div class="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-3 mb-4">
+        <h4 class="text-xs font-bold text-indigo-300 mb-2"><i class="fa-solid fa-dna"></i> شناسنامه هوشمند (DNA)</h4>
+        <div class="flex flex-wrap gap-2">
+          ${b.dna.map(d => `<span class="bg-indigo-500/20 text-indigo-200 text-[10px] px-2 py-1 rounded-lg border border-indigo-500/30">${d}</span>`).join('')}
+        </div>
+      </div>
+      
+      <div class="space-y-2 mb-4">
+        <div class="flex justify-between items-center bg-black/30 p-3 rounded-xl border border-purple-500/20">
+          <div><p class="text-sm font-bold">خدمات VIP (ویژه)</p><p class="text-[10px] text-neutral-400">۴۵ دقیقه</p></div>
+          <button onclick="showToast('درگاه پرداخت در نسخه نهایی')" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">رزرو / خرید</button>
+        </div>
+        <div class="flex justify-between items-center bg-black/30 p-3 rounded-xl border border-purple-500/20">
+          <div><p class="text-sm font-bold">مشاوره تخصصی</p><p class="text-[10px] text-neutral-400">رایگان</p></div>
+          <button onclick="showToast('چت مستقیم در نسخه سرور')" class="bg-blue-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold">چت مستقیم</button>
+        </div>
+      </div>
+
+      <div class="bg-amber-500/10 border border-amber-500/30 p-3 rounded-xl mb-4">
+        <h4 class="text-xs font-bold text-amber-300 mb-2"><i class="fa-solid fa-star"></i> تجربه واقعی مشتری (تایید شده)</h4>
+        <p class="text-[11px] text-amber-100">"فضای فوق‌العاده‌ای داشت، قهوه‌ش عالی بود. قیمت‌ها هم دقیقا مطابق اپ بود." - کاربر تایید شده</p>
+      </div>
+
+      <button onclick="showToast('سوال شما برای کاربران محلی ارسال شد')" class="w-full bg-purple-500/20 text-purple-300 py-3 rounded-xl text-xs font-bold border border-purple-500/30 mb-2 flex justify-center items-center gap-2">
+        <i class="fa-solid fa-users"></i> از مردم بپرس (Ask the Crowd)
+      </button>
+      <button onclick="openRequestMarket()" class="w-full bg-indigo-500/20 text-indigo-300 py-3 rounded-xl text-xs font-bold border border-indigo-500/30 flex justify-center items-center gap-2">
+        <i class="fa-solid fa-bullhorn"></i> ثبت درخواست قیمت (بازار معکوس)
+      </button>
     </div>
   `;
   document.getElementById('detailModal').classList.remove('hidden'); document.getElementById('detailModal').classList.add('flex');
 }
 function closeDetail() { document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); }
 
-function renderProfile() {
-  document.getElementById('wallet-score').textContent = walletScore;
-  document.getElementById('saved-count').textContent = savedBiz.length;
-  const savedItems = BIZ.filter(b => savedBiz.includes(b.id));
-  if (savedItems.length > 0) {
-    document.getElementById('saved-list').innerHTML = savedItems.map(b => `
-      <div class="flex items-center gap-3 border-b border-neutral-100 pb-2 mb-2 last:border-0" onclick="openDetail(${b.id})">
-        <img src="${b.img}" class="w-10 h-10 rounded-lg object-cover"><h4 class="font-bold text-xs">${b.name}</h4>
+function renderFeed() {
+  const feed = [...BIZ].sort(() => 0.5 - Math.random());
+  document.getElementById('feed-list').innerHTML = feed.map(b => `
+    <div class="feed-item bg-[#0f172a] border border-purple-500/30 shadow-2xl">
+      <img src="${b.img}" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-6 right-4 left-4 text-white">
+        <h3 class="font-bold text-xl mb-1">${b.name} ${b.trust>95?'<i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>':''}</h3>
+        <p class="text-xs text-neutral-300 mb-3">${b.desc}</p>
+        <div class="flex gap-4">
+          <button onclick="toggleSave(${b.id})" class="text-2xl ${savedBiz.includes(b.id)?'text-red-500':'text-white'}"><i class="fa-solid fa-heart"></i></button>
+          <button onclick="showToast('لینک کپی شد')" class="text-2xl text-white"><i class="fa-solid fa-share"></i></button>
+          <button onclick="openDetail(${b.id})" class="bg-purple-600 text-white px-4 py-2 rounded-xl text-xs font-bold mr-auto">مشاهده پروفایل</button>
+        </div>
       </div>
-    `).join('');
-  }
+    </div>
+  `).join('');
 }
 
 let mapInstance = null;
 function initMap() {
   if (mapInstance) return;
   mapInstance = L.map('map').setView([35.780, 51.400], 11);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png').addTo(mapInstance);
-  BIZ.filter(b => b.city === 'tehran').forEach(b => L.marker([b.lat, b.lng]).addTo(mapInstance).bindPopup(`<b>${b.name}</b>`));
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(mapInstance);
+  BIZ.filter(b => b.city === 'tehran').forEach(b => L.marker([b.lat, b.lng]).addTo(mapInstance).bindPopup(`<b class="text-black">${b.name}</b>`));
 }
 
 function askAI() {
   const input = document.getElementById('aiInput').value.trim(); if (!input) return;
   const chatBox = document.getElementById('chat-box');
-  chatBox.innerHTML += `<div class="bg-emerald-600 text-white p-3 rounded-2xl rounded-tl-none text-sm self-end max-w-[85%]">${input}</div>`;
+  chatBox.innerHTML += `<div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none text-sm self-end max-w-[85%]">${input}</div>`;
   document.getElementById('aiInput').value = ''; chatBox.scrollTop = chatBox.scrollHeight;
   setTimeout(() => {
-    chatBox.innerHTML += `<div class="bg-emerald-50 text-emerald-800 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">این گزینه‌ها رو پیشنهاد می‌کنم:<br><button onclick="openDetail(1)" class="mt-2 text-xs bg-white p-1 rounded border">کافه راز</button></div>`;
+    chatBox.innerHTML += `<div class="bg-indigo-900/50 border border-indigo-500/30 text-indigo-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">بر اساس جستجوی مفهومی شما، بهترین گزینه این است:<br><button onclick="openDetail(1)" class="mt-2 text-xs bg-indigo-600 text-white p-1.5 rounded border border-indigo-400">مشاهده کافه راز (تطبیق ۹۸٪)</button></div>`;
     chatBox.scrollTop = chatBox.scrollHeight;
   }, 800);
 }
 
 function openCopilot() { document.getElementById('copilotModal').classList.remove('hidden'); document.getElementById('copilotModal').classList.add('flex'); }
 function closeCopilot() { document.getElementById('copilotModal').classList.add('hidden'); document.getElementById('copilotModal').classList.remove('flex'); }
+function openRequestMarket() { document.getElementById('requestModal').classList.remove('hidden'); document.getElementById('requestModal').classList.add('flex'); }
+function closeRequest() { document.getElementById('requestModal').classList.add('hidden'); document.getElementById('requestModal').classList.remove('flex'); }
+function submitRequest() { closeRequest(); showToast('درخواست ثبت شد. کسبه به زودی پیشنهاد می‌دهند.'); }
+
 function showToast(msg) {
-  const t = document.createElement('div'); t.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-neutral-800 text-white px-5 py-3 rounded-2xl text-xs z-[100] shadow-2xl font-bold'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000);
+  const t = document.createElement('div'); t.className = 'fixed top-24 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 py-3 rounded-2xl text-xs z-[100] shadow-2xl font-bold border border-white/20'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3000);
 }
 
 renderHome();
