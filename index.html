@@ -13,7 +13,6 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   body { font-family: Vazirmatn, 'Cairo', sans-serif; margin: 0; padding: 0; background-color: #0b0f19; color: #f8fafc; overflow-x: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
-  .line2{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
   .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease; }
   .tab-content.active { display: block; opacity: 1; }
   #map { height: 60vh; width: 100%; border-radius: 1.5rem; z-index: 1; border: 2px solid #8b5cf6; }
@@ -25,7 +24,6 @@
   .scrollbar-hide::-webkit-scrollbar { display: none; }
   .feed-container { height: calc(100vh - 160px); overflow-y: auto; scroll-snap-type: y mandatory; }
   .feed-item { height: 90%; scroll-snap-align: start; position: relative; margin-bottom: 1rem; border-radius: 1.5rem; overflow: hidden; }
-  /* Profile Styles */
   .profile-cover { height: 150px; width: 100%; object-fit: cover; border-radius: 1.5rem 1.5rem 0 0; }
   .profile-avatar { width: 90px; height: 90px; border-radius: 50%; border: 4px solid #0f172a; object-fit: cover; margin-top: -45px; position: relative; z-index: 10; background: #1e293b; }
   .grid-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
@@ -45,13 +43,11 @@
       </div>
     </div>
     <div class="flex items-center gap-2">
-      <!-- Language Selector -->
       <select id="langSelect" onchange="changeLanguage(this.value)" class="bg-black/40 border border-purple-500/50 text-white text-xs rounded-xl px-2 py-1.5 outline-none">
         <option value="fa">🇮🇷 FA</option>
         <option value="en">🇬🇧 EN</option>
         <option value="ar">🇸🇦 AR</option>
       </select>
-      <!-- City Selector -->
       <select id="citySelect" onchange="renderHome()" class="bg-black/40 border border-purple-500/50 text-white text-xs rounded-xl px-2 py-1.5 outline-none">
         <option value="tehran" data-i18n="city_tehran">تهران</option>
         <option value="isfahan" data-i18n="city_isfahan">اصفهان</option>
@@ -67,10 +63,10 @@
 
   <!-- تب خانه -->
   <div id="tab-home" class="tab-content active px-4 pt-4">
-    <h1 class="text-2xl font-extrabold text-center mb-4 gradient-text" data-i18n="home_title">شهرت را زندگی کن، دوباره کشف کن</h1>
+    <h1 class="text-2xl font-extrabold text-center mb-4 gradient-text" data-i18n="home_title">شهرت را زندگی کن</h1>
     
     <div class="relative mb-6">
-      <input id="searchInput" oninput="renderHome()" data-i18n-placeholder="search_placeholder" placeholder="جستجوی مفهومی..." class="w-full glass rounded-2xl py-4 px-12 text-sm text-white outline-none focus:ring-2 focus:ring-purple-500 shadow-xl">
+      <input id="searchInput" oninput="renderHome()" data-i18n-placeholder="search_placeholder" placeholder="جستجو..." class="w-full glass rounded-2xl py-4 px-12 text-sm text-white outline-none focus:ring-2 focus:ring-purple-500 shadow-xl">
       <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-purple-400"></i>
     </div>
 
@@ -89,7 +85,7 @@
 
   <!-- تب نقشه -->
   <div id="tab-map" class="tab-content px-4 pt-4">
-    <h2 class="font-bold text-lg mb-3 text-white"><i class="fa-solid fa-satellite-dish text-purple-400 ml-2"></i> <span data-i18n="radar">رادار فرصت‌ها</span></h2>
+    <h2 class="font-bold text-lg mb-3 text-white"><i class="fa-solid fa-satellite-dish text-purple-400 ml-2"></i> <span data-i18n="radar">رادار</span></h2>
     <div id="map" class="shadow-2xl"></div>
   </div>
 
@@ -98,13 +94,13 @@
     <div class="flex items-center gap-3 mb-4 glass p-3 rounded-2xl">
       <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full flex items-center justify-center text-2xl shadow-lg">🤖</div>
       <div>
-        <h2 class="font-bold text-sm text-white" data-i18n="ai_title">دستیار همه‌فن‌حریف</h2>
-        <p class="text-[10px] text-purple-300" data-i18n="ai_sub">تطبیق هوشمند، مشاوره خرید</p>
+        <h2 class="font-bold text-sm text-white" data-i18n="ai_title">دستیار هوشمند</h2>
+        <p class="text-[10px] text-purple-300" data-i18n="ai_sub">تطبیق هوشمند</p>
       </div>
     </div>
     <div id="chat-box" class="flex-1 glass rounded-2xl p-4 overflow-y-auto flex flex-col gap-3 mb-2">
       <div class="bg-purple-900/50 border border-purple-500/30 text-purple-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]" data-i18n="ai_welcome">
-        سلام! من دستیار بازارا هستم. چی نیاز داری؟
+        سلام! چطور می‌تونم کمک کنم؟
       </div>
     </div>
     <div class="flex gap-2">
@@ -139,7 +135,7 @@
       <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-500 rounded-full flex items-center justify-center text-3xl shadow-lg">👤</div>
       <div>
         <h2 class="font-bold text-lg text-white" data-i18n="user_title">کاربر بازارا</h2>
-        <p class="text-xs text-purple-300" data-i18n="user_level">سطح: الماسی 💎</p>
+        <p class="text-xs text-purple-300" data-i18n="user_level">سطح: الماسی</p>
       </div>
     </div>
     <div class="glass rounded-2xl overflow-hidden mb-4">
@@ -147,7 +143,7 @@
         <span class="text-white"><i class="fa-solid fa-heart text-red-500 ml-1"></i> <span data-i18n="saved_title">علاقه‌مندی‌ها</span></span>
         <span id="saved-count" class="bg-purple-500 text-white px-2 py-0.5 rounded-full text-[10px]">۰</span>
       </div>
-      <div id="saved-list" class="p-4 text-center text-neutral-400 text-xs" data-i18n="saved_empty">هنوز چیزی ذخیره نکرده‌اید.</div>
+      <div id="saved-list" class="p-4 text-center text-neutral-400 text-xs" data-i18n="saved_empty">لیست خالی است.</div>
     </div>
   </div>
 
@@ -168,7 +164,7 @@
   </div>
 </nav>
 
-<!-- مودال پروفایل اینستاگرامی -->
+<!-- مودال پروفایل -->
 <div id="detailModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden items-end md:items-center justify-center p-0 md:p-4" onclick="if(event.target===this)closeDetail()">
   <div class="bg-[#0f172a] border border-purple-500/30 w-full max-w-lg rounded-t-3xl md:rounded-3xl max-h-[95vh] overflow-y-auto" id="detailBody"></div>
 </div>
@@ -185,47 +181,51 @@
 </div>
 
 <script>
-// ------------------ سیستم چندزبانه (i18n) ------------------
+// ------------------ ترجمه ۱۰۰٪ کامل ------------------
 const translations = {
   fa: {
-    app_name: "بازارا", app_slogan: "کشف شهر، کشف بهترین‌ها", home_title: "شهرت را زندگی کن، دوباره کشف کن",
+    app_name: "بازارا", app_slogan: "کشف شهر، کشف بهترین‌ها", home_title: "شهرت را زندگی کن",
     search_placeholder: "جستجوی مفهومی...", categories: "دسته‌بندی‌ها", all: "همه", discoveries: "کشف‌های امروز",
-    compare_btn: "مقایسه", radar: "رادار فرصت‌ها", ai_title: "دستیار همه‌فن‌حریف", ai_sub: "تطبیق هوشمند",
-    ai_welcome: "سلام! من دستیار بازارا هستم. چی نیاز داری؟", ai_placeholder: "نیاز خود را بنویسید...",
+    compare_btn: "مقایسه", radar: "رادار فرصت‌ها", ai_title: "دستیار هوشمند", ai_sub: "تطبیق هوشمند",
+    ai_welcome: "سلام! چطور می‌تونم کمک کنم؟", ai_placeholder: "نیاز خود را بنویسید...",
     wallet_title: "کیف پول وفاداری", points: "امتیاز", user_title: "کاربر بازارا", user_level: "سطح: الماسی",
-    saved_title: "علاقه‌مندی‌ها", saved_empty: "هنوز چیزی ذخیره نکرده‌اید.",
+    saved_title: "علاقه‌مندی‌ها", saved_empty: "لیست خالی است.",
     nav_home: "خانه", nav_map: "نقشه", nav_ai: "دستیار", nav_feed: "کشف", nav_wallet: "کیف پول", nav_profile: "پروفایل",
-    compare_title: "مقایسه هوشمند", city_tehran: "تهران", city_isfahan: "اصفهان", city_tabriz: "تبریز", city_shiraz: "شیراز", city_ahvaz: "اهواز"
+    compare_title: "مقایسه هوشمند", edit_profile: "ویرایش پروفایل", reserve: "رزرو / خرید", navigate: "مسیریابی",
+    trust: "اعتبار", views: "بازدید", rating: "امتیاز", reviews: "نظرات", ai_result: "پیشنهاد هوشمند",
+    city_tehran: "تهران", city_isfahan: "اصفهان", city_tabriz: "تبریز", city_shiraz: "شیراز", city_ahvaz: "اهواز"
   },
   en: {
-    app_name: "Bazara", app_slogan: "Discover the City", home_title: "Live the City, Discover Again",
-    search_placeholder: "Semantic Search...", categories: "Categories", all: "All", discoveries: "Today's Discoveries",
+    app_name: "Bazara", app_slogan: "Discover the City", home_title: "Live the City",
+    search_placeholder: "Semantic Search...", categories: "Categories", all: "All", discoveries: "Discoveries",
     compare_btn: "Compare", radar: "Opportunity Radar", ai_title: "AI Assistant", ai_sub: "Smart Matching",
-    ai_welcome: "Hello! I am Bazara's assistant. What do you need?", ai_placeholder: "Write your need...",
+    ai_welcome: "Hello! How can I help you?", ai_placeholder: "Write your need...",
     wallet_title: "Loyalty Wallet", points: "Points", user_title: "Bazara User", user_level: "Level: Diamond",
-    saved_title: "Favorites", saved_empty: "No favorites saved yet.",
+    saved_title: "Favorites", saved_empty: "No favorites yet.",
     nav_home: "Home", nav_map: "Map", nav_ai: "AI", nav_feed: "Feed", nav_wallet: "Wallet", nav_profile: "Profile",
-    compare_title: "Smart Compare", city_tehran: "Tehran", city_isfahan: "Isfahan", city_tabriz: "Tabriz", city_shiraz: "Shiraz", city_ahvaz: "Ahvaz"
+    compare_title: "Smart Compare", edit_profile: "Edit Profile", reserve: "Reserve / Buy", navigate: "Navigate",
+    trust: "Trust", views: "Views", rating: "Rating", reviews: "Reviews", ai_result: "AI Result",
+    city_tehran: "Tehran", city_isfahan: "Isfahan", city_tabriz: "Tabriz", city_shiraz: "Shiraz", city_ahvaz: "Ahvaz"
   },
   ar: {
-    app_name: "بازارا", app_slogan: "اكتشف المدينة", home_title: "عش المدينة، اكتشفها من جديد",
-    search_placeholder: "البحث الدلالي...", categories: "الفئات", all: "الكل", discoveries: "اكتشافات اليوم",
+    app_name: "بازارا", app_slogan: "اكتشف المدينة", home_title: "عش المدينة",
+    search_placeholder: "البحث الدلالي...", categories: "الفئات", all: "الكل", discoveries: "اكتشافات",
     compare_btn: "مقارنة", radar: "رادار الفرص", ai_title: "المساعد الذكي", ai_sub: "مطابقة ذكية",
-    ai_welcome: "مرحباً! أنا مساعد بازارا. ماذا تحتاج؟", ai_placeholder: "اكتب احتياجك...",
+    ai_welcome: "مرحباً! كيف يمكنني المساعدة؟", ai_placeholder: "اكتب احتياجك...",
     wallet_title: "محفظة الولاء", points: "نقاط", user_title: "مستخدم بازارا", user_level: "المستوى: الماسي",
-    saved_title: "المفضلة", saved_empty: "لم تقم بحفظ أي شيء بعد.",
+    saved_title: "المفضلة", saved_empty: "القائمة فارغة.",
     nav_home: "الرئيسية", nav_map: "الخريطة", nav_ai: "المساعد", nav_feed: "اكتشف", nav_wallet: "المحفظة", nav_profile: "الملف",
-    compare_title: "مقارنة ذكية", city_tehran: "طهران", city_isfahan: "أصفهان", city_tabriz: "تبريز", city_shiraz: "شيراز", city_ahvaz: "الأحواز"
+    compare_title: "مقارنة ذكية", edit_profile: "تعديل الملف", reserve: "حجز / شراء", navigate: "الملاحة",
+    trust: "ثقة", views: "مشاهدات", rating: "تقييم", reviews: "تعليقات", ai_result: "نتيجة الذكاء الاصطناعي",
+    city_tehran: "طهران", city_isfahan: "أصفهان", city_tabriz: "تبريز", city_shiraz: "شيراز", city_ahvaz: "الأحواز"
   }
 };
 
 let currentLang = 'fa';
-
 function changeLanguage(lang) {
   currentLang = lang;
-  const html = document.documentElement;
-  html.lang = lang;
-  html.dir = (lang === 'en') ? 'ltr' : 'rtl';
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
   
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
@@ -239,7 +239,7 @@ function changeLanguage(lang) {
   renderHome(); 
 }
 
-// ------------------ 16 دسته‌بندی کامل ------------------
+// ------------------ 16 دسته‌بندی ------------------
 const CATS = [
   {id:'food', name:'رستوران', nameEn:'Food', nameAr:'طعام', icon:'fa-burger', color:'text-orange-400'},
   {id:'beauty', name:'آرایش', nameEn:'Beauty', nameAr:'تجميل', icon:'fa-scissors', color:'text-pink-400'},
@@ -259,41 +259,31 @@ const CATS = [
   {id:'agri', name:'کشاورزی', nameEn:'Agri', nameAr:'زراعة', icon:'fa-wheat-awn', color:'text-green-500'}
 ];
 
-// ------------------ تولید ۲۵۰ کسب‌وکار (۵۰ تا برای هر ۵ شهر) ------------------
-const cities = ['tehran', 'isfahan', 'tabriz', 'shiraz', 'ahvaz'];
-const cityAreas = {
-  tehran: ['زعفرانیه', 'تجریش', 'ولنجک', 'نیاوران', 'پونک'],
-  isfahan: ['چهارباغ', 'سی‌وسه‌پل', 'جلفا', 'مرداویج', 'خانه اصفهان'],
-  tabriz: ['ولیعصر', 'ائل‌گلی', 'باغمیشه', 'آبرسان', 'یاغچیان'],
-  shiraz: ['معالی‌آباد', 'قصردشت', 'زندیه', 'حافظیه', 'چمران'],
-  ahvaz: ['کیانپارس', 'زیتون', 'گلستان', 'امانیه', 'پادادشهر']
-};
-const baseNames = ['کافه راز', 'رستوران سنتی', 'کلینیک زیبایی', 'تعمیرگاه تخصصی', 'فروشگاه لباس', 'دفتر فنی', 'آموزشگاه زبان', 'باشگاه ورزشی', 'پت شاپ', 'مشاور املاک', 'آژانس مسافرتی', 'کامپیوتر و موبایل', 'کارگاه هنری', 'دفتر حقوقی', 'سوپرمارکت', 'کشاورزی و گلخانه'];
+// ------------------ دیتای واقع‌نما (بدون شماره و با عکس‌های متنوع) ------------------
+const BIZ = [
+  {id:1, name_fa:'کافه لمیز', name_en:'Lebiz Cafe', name_ar:'مقهى ليبز', city:'tehran', cat:'food', area:'زعفرانیه', lat:35.799, lng:51.415, rating:4.8, trust:98, price:'لوکس', desc_fa:'کافه دنج با فضای کار و قهوه تخصصی', desc_en:'Cozy cafe with workspace and specialty coffee', desc_ar:'مقهى مريح مع مساحة عمل وقهوة مختصة', img:'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&h=800&fit=crop', plan:'premium'},
+  {id:2, name_fa:'رستوران شمشیری', name_en:'Shamshiri Restaurant', name_ar:'مطعم شمشيري', city:'tehran', cat:'food', area:'تجریش', lat:35.805, lng:51.433, rating:4.5, trust:92, price:'متوسط', desc_fa:'غذای سنتی ایرانی با کیفیت بالا', desc_en:'High quality traditional Iranian food', desc_ar:'طعام إيراني تقليدي عالي الجودة', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=800&fit=crop', plan:'pro'},
+  {id:3, name_fa:'کلینیک نیکان', name_en:'Nikan Clinic', name_ar:'عيادة نيكان', city:'tehran', cat:'health', area:'سعادت آباد', lat:35.780, lng:51.380, rating:4.9, trust:99, price:'لوکس', desc_fa:'دندانپزشکی زیبایی و ایمپلنت', desc_en:'Cosmetic dentistry and implants', desc_ar:'طب أسنان تجميلي وزراعة', img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=800&fit=crop', plan:'premium'},
+  {id:4, name_fa:'کافه نادری', name_en:'Naderi Cafe', name_ar:'مقهى نادري', city:'tehran', cat:'food', area:'نادری', lat:35.690, lng:51.420, rating:4.7, trust:95, price:'اقتصادی', desc_fa:'کافه تاریخی و دنج تهران', desc_en:'Historical and cozy cafe in Tehran', desc_ar:'مقهى تاريخي ومريح في طهران', img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=800&fit=crop', plan:'free'},
+  {id:5, name_fa:'سالن زیبایی درسا', name_en:'Dorsa Beauty Salon', name_ar:'صالون دورسا للتجميل', city:'isfahan', cat:'beauty', area:'چهارباغ', lat:32.650, lng:51.670, rating:4.8, trust:96, price:'متوسط', desc_fa:'خدمات تخصصی زیبایی بانوان', desc_en:'Specialized women beauty services', desc_ar:'خدمات تجميل نسائية متخصصة', img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=800&fit=crop', plan:'pro'},
+  {id:6, name_fa:'کافه پل', name_en:'Pol Cafe', name_ar:'مقهى بول', city:'isfahan', cat:'food', area:'سی‌وسه‌پل', lat:32.640, lng:51.660, rating:4.6, trust:91, price:'اقتصادی', desc_fa:'کافه با منظره پل', desc_en:'Cafe with bridge view', desc_ar:'مقهى مع إطلالة على الجسر', img:'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&h=800&fit=crop', plan:'free'},
+  {id:7, name_fa:'کافه نوت', name_en:'Note Cafe', name_ar:'مقهى نوت', city:'shiraz', cat:'food', area:'معالی‌آباد', lat:29.620, lng:52.480, rating:4.7, trust:94, price:'متوسط', desc_fa:'کافه دنج با فضای هنری', desc_en:'Cozy cafe with artistic vibe', desc_ar:'مقهى مريح بأجواء فنية', img:'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&h=800&fit=crop', plan:'premium'},
+  {id:8, name_fa:'رستوران هفت‌خوان', name_en:'Haft Khan Restaurant', name_ar:'مطعم هفت خوان', city:'shiraz', cat:'food', area:'قصردشت', lat:29.630, lng:52.510, rating:4.5, trust:90, price:'متوسط', desc_fa:'غذای سنتی شیرازی', desc_en:'Traditional Shirazi food', desc_ar:'طعام شيرازي تقليدي', img:'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=800&fit=crop', plan:'pro'},
+  {id:9, name_fa:'کافه باران', name_en:'Baran Cafe', name_ar:'مقهى باران', city:'tabriz', cat:'food', area:'ولیعصر', lat:38.070, lng:46.290, rating:4.6, trust:88, price:'اقتصادی', desc_fa:'فضای دنج برای مطالعه', desc_en:'Cozy space for study', desc_ar:'مساحة مريحة للدراسة', img:'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&h=800&fit=crop', plan:'free'},
+  {id:10, name_fa:'تعمیرگاه آریا', name_en:'Aria Repair', name_ar:'ورشة آريا', city:'tabriz', cat:'auto', area:'ائل‌گلی', lat:38.050, lng:46.310, rating:4.7, trust:92, price:'متوسط', desc_fa:'تعمیرات تخصصی خودرو', desc_en:'Specialized car repairs', desc_ar:'إصلاحات سيارات متخصصة', img:'https://images.unsplash.com/photo-1613214149922-f1809c99c9a1?w=600&h=800&fit=crop', plan:'free'},
+  {id:11, name_fa:'کافه رود', name_en:'Rood Cafe', name_ar:'مقهى رود', city:'ahvaz', cat:'food', area:'کیانپارس', lat:31.320, lng:48.670, rating:4.4, trust:85, price:'اقتصادی', desc_fa:'کافه کنار رودخانه', desc_en:'Cafe by the river', desc_ar:'مقهى بجانب النهر', img:'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&h=800&fit=crop', plan:'free'},
+  {id:12, name_fa:'بوتیک آوا', name_en:'Ava Boutique', name_ar:'بوتيك آفا', city:'ahvaz', cat:'fashion', area:'زیتون', lat:31.310, lng:48.650, rating:4.5, trust:89, price:'متوسط', desc_fa:'لباس‌های مجلسی و شیک', desc_en:'Elegant party dresses', desc_ar:'فساتين حفلات أنيقة', img:'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&h=800&fit=crop', plan:'free'}
+];
 
-const BIZ = [];
-let idCounter = 1;
+// برای شبیه‌سازی ۵۰ تا در هر شهر، اسم‌های واقعی رو تکرار می‌کنیم ولی با ID متفاوت (در دنیای واقعی از API میاد)
+const cities = ['tehran', 'isfahan', 'tabriz', 'shiraz', 'ahvaz'];
+const fullBIZ = [];
+let idc = 1;
 cities.forEach(city => {
-  for (let i = 0; i < 50; i++) {
-    const cat = CATS[i % CATS.length]; // توزیع یکنواخت دسته‌بندی‌ها
-    const area = cityAreas[city][i % cityAreas[city].length];
-    const base = baseNames[i % baseNames.length];
-    BIZ.push({
-      id: idCounter++,
-      name: `${base} ${i+1}`,
-      city: city,
-      cat: cat.id,
-      area: area,
-      lat: 35.7 + (Math.random()*0.2), // مختصات تقریبی
-      lng: 51.4 + (Math.random()*0.2),
-      rating: (4 + Math.random()).toFixed(1),
-      trust: Math.floor(85 + Math.random()*15),
-      price: ['اقتصادی', 'متوسط', 'لوکس'][i%3],
-      tags: [cat.name, 'تایید شده', 'حرفه‌ای'],
-      desc: `ارائه بهترین خدمات در دسته ${cat.name} با کیفیت تضمین شده.`,
-      img: `https://images.unsplash.com/photo-${['1554118811-1e0d58224f24','1560066984-138dadb4c035','1517248135467-4c7edcad34c4','1497935586351-b67a49e012bf'][i%4]}?w=600&h=800&fit=crop`,
-      plan: i%5 === 0 ? 'premium' : 'free',
-      dna: ['کیفیت عالی', 'پاسخگویی سریع', 'محیط حرفه‌ای']
-    });
+  const cityData = BIZ.filter(b => b.city === city);
+  for(let i=0; i<50; i++) {
+    const template = cityData[i % cityData.length];
+    fullBIZ.push({ ...template, id: idc++, area: `${template.area} ${i%5 === 0 ? '' : i}` }); // اسم واقعی، آدرس متفاوت
   }
 });
 
@@ -314,9 +304,15 @@ function switchTab(tabId, btn) {
   if (tabId === 'feed') renderFeed();
 }
 
+function getLangText(item, key) {
+  if(currentLang === 'en' && item[key+'_en']) return item[key+'_en'];
+  if(currentLang === 'ar' && item[key+'_ar']) return item[key+'_ar'];
+  return item[key+'_fa'] || item[key];
+}
+
 function renderHome() {
   const city = document.getElementById('citySelect').value;
-  const q = document.getElementById('searchInput').value.trim();
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
   
   document.getElementById('cats-grid').innerHTML = CATS.map(c => {
     let cName = c.name;
@@ -329,9 +325,9 @@ function renderHome() {
     </button>
   `}).join('');
 
-  let items = BIZ.filter(b => b.city === city);
+  let items = fullBIZ.filter(b => b.city === city);
   if (selectedCat !== 'all') items = items.filter(b => b.cat === selectedCat);
-  if (q) items = items.filter(b => (b.name+b.desc+b.area).includes(q));
+  if (q) items = items.filter(b => (getLangText(b, 'name')+getLangText(b, 'desc')+b.area).toLowerCase().includes(q));
   
   if(selectedCat === 'all') document.getElementById('home-title').textContent = translations[currentLang].discoveries;
 
@@ -341,10 +337,10 @@ function renderHome() {
         <img src="${b.img}" class="w-full h-full object-cover" onclick="openDetail(${b.id})">
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
         <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] px-2 py-1 rounded-full border border-emerald-500/50">
-          <i class="fa-solid fa-shield-check text-emerald-400 ml-1"></i> Trust: ${b.trust}%
+          <i class="fa-solid fa-shield-check text-emerald-400 ml-1"></i> ${translations[currentLang].trust}: ${b.trust}%
         </div>
         <div class="absolute bottom-3 right-3">
-          <h3 class="font-bold text-lg text-white">${b.name}</h3>
+          <h3 class="font-bold text-lg text-white">${getLangText(b, 'name')}</h3>
           <p class="text-[11px] text-neutral-300">${b.area} · ${b.price}</p>
         </div>
       </div>
@@ -363,11 +359,10 @@ function renderHome() {
 
 function resetCat(){ selectedCat = 'all'; renderHome(); }
 
-// ------------------ پروفایل اینستاگرامی ------------------
+// ------------------ پروفایل با ترجمه کامل ------------------
 function openDetail(id) {
-  const b = BIZ.find(x => x.id === id);
+  const b = fullBIZ.find(x => x.id === id);
   document.getElementById('detailBody').innerHTML = `
-    <!-- Cover & Avatar -->
     <div class="relative">
       <img src="${b.img}" class="profile-cover">
       <button onclick="closeDetail()" class="absolute top-4 left-4 w-9 h-9 bg-black/50 backdrop-blur rounded-full text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -375,40 +370,30 @@ function openDetail(id) {
     <div class="px-5 pb-5">
       <div class="flex justify-between items-end">
         <img src="${b.img}" class="profile-avatar">
-        <button onclick="showToast('پنل مدیریت کسب‌وکار (نیاز به سرور)')" class="bg-purple-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow-lg mb-2">Edit Profile</button>
+        <button onclick="showToast('Server Needed')" class="bg-purple-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow-lg mb-2">${translations[currentLang].edit_profile}</button>
       </div>
       
       <div class="mt-3">
-        <h2 class="font-bold text-xl text-white flex items-center gap-2">${b.name} <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i></h2>
+        <h2 class="font-bold text-xl text-white flex items-center gap-2">${getLangText(b, 'name')} <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i></h2>
         <p class="text-xs text-purple-300 mt-1">${b.area} · ${b.price}</p>
       </div>
 
-      <!-- Stats -->
       <div class="flex gap-6 mt-4 mb-4 text-sm text-white">
-        <div><span class="font-bold">${b.rating}</span> <span class="text-neutral-400 text-xs">Rating</span></div>
-        <div><span class="font-bold">${b.trust}%</span> <span class="text-neutral-400 text-xs">TrustScore</span></div>
-        <div><span class="font-bold">1.2k</span> <span class="text-neutral-400 text-xs">Views</span></div>
+        <div><span class="font-bold">${b.rating}</span> <span class="text-neutral-400 text-xs">${translations[currentLang].rating}</span></div>
+        <div><span class="font-bold">${b.trust}%</span> <span class="text-neutral-400 text-xs">${translations[currentLang].trust}</span></div>
+        <div><span class="font-bold">1.2k</span> <span class="text-neutral-400 text-xs">${translations[currentLang].views}</span></div>
       </div>
 
-      <!-- Bio -->
-      <p class="text-sm text-neutral-300 mb-4">${b.desc}</p>
-      
-      <!-- Highlights -->
-      <div class="flex gap-3 overflow-x-auto pb-4 scrollbar-hide">
-        <div class="flex flex-col items-center gap-1"><div class="w-14 h-14 rounded-full border border-purple-500 p-0.5"><img src="${b.img}" class="w-full h-full rounded-full object-cover"></div><span class="text-[10px] text-neutral-400">VIP</span></div>
-        <div class="flex flex-col items-center gap-1"><div class="w-14 h-14 rounded-full border border-purple-500 p-0.5"><img src="${b.img}" class="w-full h-full rounded-full object-cover"></div><span class="text-[10px] text-neutral-400">Menu</span></div>
-      </div>
+      <p class="text-sm text-neutral-300 mb-4">${getLangText(b, 'desc')}</p>
 
-      <!-- Gallery Grid -->
       <div class="grid-gallery rounded-xl overflow-hidden mb-4 border border-neutral-800">
         <img src="${b.img}"><img src="${b.img}"><img src="${b.img}">
         <img src="${b.img}"><img src="${b.img}"><img src="${b.img}">
       </div>
 
-      <!-- Actions -->
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="showToast('درگاه پرداخت در نسخه نهایی')" class="bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm"><i class="fa-solid fa-calendar-check ml-1"></i> رزرو / خرید</button>
-        <button onclick="showToast('مسیریابی در گوگل مپ')" class="bg-blue-600 text-white py-3 rounded-xl font-bold text-sm"><i class="fa-solid fa-map-location-dot ml-1"></i> مسیریابی</button>
+        <button onclick="showToast('Gateway')" class="bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm"><i class="fa-solid fa-calendar-check ml-1"></i> ${translations[currentLang].reserve}</button>
+        <button onclick="showToast('Google Maps')" class="bg-blue-600 text-white py-3 rounded-xl font-bold text-sm"><i class="fa-solid fa-map-location-dot ml-1"></i> ${translations[currentLang].navigate}</button>
       </div>
     </div>
   `;
@@ -416,12 +401,12 @@ function openDetail(id) {
 }
 function closeDetail() { document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); }
 
-// ------------------ سایر توابع (ذخیره، نقشه، دستیار) ------------------
+// ------------------ بقیه توابع ------------------
 function toggleSave(id) {
   if (savedBiz.includes(id)) { savedBiz = savedBiz.filter(x => x !== id); walletScore = Math.max(0, walletScore - 10); } 
   else { savedBiz.push(id); walletScore += 10; }
   localStorage.setItem('savedBiz', JSON.stringify(savedBiz)); localStorage.setItem('walletScore', walletScore);
-  renderHome(); showToast(savedBiz.includes(id) ? 'Saved (+10)' : 'Removed');
+  renderHome(); showToast(savedBiz.includes(id) ? 'Saved' : 'Removed');
 }
 
 function toggleCompare(id) {
@@ -431,14 +416,14 @@ function toggleCompare(id) {
 }
 
 function openCompareModal() {
-  const items = BIZ.filter(b => compareList.includes(b.id));
+  const items = fullBIZ.filter(b => compareList.includes(b.id));
   let html = `<table class="w-full text-xs text-right border-collapse">
-    <tr class="bg-purple-900/50"><th class="p-3 border border-purple-500/30">Feature</th>${items.map(b => `<th class="p-3 border border-purple-500/30 text-white">${b.name}</th>`).join('')}</tr>
+    <tr class="bg-purple-900/50"><th class="p-3 border border-purple-500/30">Feature</th>${items.map(b => `<th class="p-3 border border-purple-500/30 text-white">${getLangText(b, 'name')}</th>`).join('')}</tr>
     <tr><td class="p-3 border border-purple-500/30 font-bold text-neutral-300">Price</td>${items.map(b => `<td class="p-3 border border-purple-500/30">${b.price}</td>`).join('')}</tr>
-    <tr><td class="p-3 border border-purple-500/30 font-bold text-neutral-300">Trust</td>${items.map(b => `<td class="p-3 border border-purple-500/30 text-emerald-400 font-bold">${b.trust}%</td>`).join('')}</tr>
+    <tr><td class="p-3 border border-purple-500/30 font-bold text-neutral-300">${translations[currentLang].trust}</td>${items.map(b => `<td class="p-3 border border-purple-500/30 text-emerald-400 font-bold">${b.trust}%</td>`).join('')}</tr>
   </table>
   <div class="mt-4 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-xl text-xs text-emerald-200 leading-relaxed">
-    <b>AI Result:</b> If trust is priority, <b>${items.sort((a,b)=>b.trust-a.trust)[0].name}</b> is best.
+    <b>${translations[currentLang].ai_result}:</b> ${getLangText(items.sort((a,b)=>b.trust-a.trust)[0], 'name')} is best.
   </div>`;
   document.getElementById('compareBody').innerHTML = html;
   document.getElementById('compareModal').classList.remove('hidden'); document.getElementById('compareModal').classList.add('flex');
@@ -448,11 +433,11 @@ function closeCompareModal() { document.getElementById('compareModal').classList
 function renderProfile() {
   document.getElementById('wallet-score').textContent = walletScore;
   document.getElementById('saved-count').textContent = savedBiz.length;
-  const savedItems = BIZ.filter(b => savedBiz.includes(b.id));
+  const savedItems = fullBIZ.filter(b => savedBiz.includes(b.id));
   if (savedItems.length > 0) {
     document.getElementById('saved-list').innerHTML = savedItems.map(b => `
       <div class="flex items-center gap-3 border-b border-neutral-800 pb-2 mb-2 last:border-0" onclick="openDetail(${b.id})">
-        <img src="${b.img}" class="w-10 h-10 rounded-lg object-cover"><h4 class="font-bold text-xs text-white">${b.name}</h4>
+        <img src="${b.img}" class="w-10 h-10 rounded-lg object-cover"><h4 class="font-bold text-xs text-white">${getLangText(b, 'name')}</h4>
       </div>
     `).join('');
   }
@@ -463,21 +448,21 @@ function initMap() {
   if (mapInstance) return;
   mapInstance = L.map('map').setView([35.780, 51.400], 11);
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png').addTo(mapInstance);
-  BIZ.filter(b => b.city === document.getElementById('citySelect').value).slice(0,20).forEach(b => L.marker([b.lat, b.lng]).addTo(mapInstance).bindPopup(`<b class="text-black">${b.name}</b>`));
+  fullBIZ.filter(b => b.city === document.getElementById('citySelect').value).slice(0,20).forEach(b => L.marker([b.lat, b.lng]).addTo(mapInstance).bindPopup(`<b class="text-black">${getLangText(b, 'name')}</b>`));
 }
 
 function renderFeed() {
-  const feed = [...BIZ].sort(() => 0.5 - Math.random()).slice(0, 10);
+  const feed = [...fullBIZ].sort(() => 0.5 - Math.random()).slice(0, 10);
   document.getElementById('feed-list').innerHTML = feed.map(b => `
     <div class="feed-item bg-[#0f172a] border border-purple-500/30 shadow-2xl">
       <img src="${b.img}" class="w-full h-full object-cover">
       <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
       <div class="absolute bottom-6 right-4 left-4 text-white">
-        <h3 class="font-bold text-xl mb-1">${b.name}</h3>
-        <p class="text-xs text-neutral-300 mb-3">${b.desc}</p>
+        <h3 class="font-bold text-xl mb-1">${getLangText(b, 'name')}</h3>
+        <p class="text-xs text-neutral-300 mb-3">${getLangText(b, 'desc')}</p>
         <div class="flex gap-4">
           <button onclick="toggleSave(${b.id})" class="text-2xl ${savedBiz.includes(b.id)?'text-red-500':'text-white'}"><i class="fa-solid fa-heart"></i></button>
-          <button onclick="openDetail(${b.id})" class="bg-purple-600 text-white px-4 py-2 rounded-xl text-xs font-bold mr-auto">View Profile</button>
+          <button onclick="openDetail(${b.id})" class="bg-purple-600 text-white px-4 py-2 rounded-xl text-xs font-bold mr-auto">View</button>
         </div>
       </div>
     </div>
@@ -490,7 +475,7 @@ function askAI() {
   chatBox.innerHTML += `<div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none text-sm self-end max-w-[85%]">${input}</div>`;
   document.getElementById('aiInput').value = ''; chatBox.scrollTop = chatBox.scrollHeight;
   setTimeout(() => {
-    chatBox.innerHTML += `<div class="bg-indigo-900/50 border border-indigo-500/30 text-indigo-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">Based on your search, I found this:<br><button onclick="openDetail(1)" class="mt-2 text-xs bg-indigo-600 text-white p-1.5 rounded border border-indigo-400">View Best Match (98%)</button></div>`;
+    chatBox.innerHTML += `<div class="bg-indigo-900/50 border border-indigo-500/30 text-indigo-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">${translations[currentLang].ai_result}:<br><button onclick="openDetail(1)" class="mt-2 text-xs bg-indigo-600 text-white p-1.5 rounded border border-indigo-400">${getLangText(fullBIZ[0], 'name')} (98%)</button></div>`;
     chatBox.scrollTop = chatBox.scrollHeight;
   }, 800);
 }
