@@ -15,6 +15,8 @@
   body { font-family: Vazirmatn, 'Cairo', sans-serif; margin: 0; padding: 0; background-color: #0b0f19; color: #f8fafc; overflow-x: hidden; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
   .tab-content { display: none; opacity: 0; transition: opacity 0.3s ease; }
   .tab-content.active { display: block; opacity: 1; }
+  #tab-ai { display: none; }
+  #tab-ai.active { display: flex; flex-direction: column; height: calc(100vh - 140px); }
   #map { height: 60vh; width: 100%; border-radius: 1.5rem; z-index: 1; border: 2px solid #8b5cf6; }
   .safe-header { padding-top: max(0.5rem, env(safe-area-inset-top)); }
   .safe-nav { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
@@ -90,8 +92,8 @@
   </div>
 
   <!-- تب دستیار -->
-  <div id="tab-ai" class="tab-content px-4 pt-4 flex flex-col h-[calc(100vh-120px)]">
-    <div class="flex items-center gap-3 mb-4 glass p-3 rounded-2xl">
+  <div id="tab-ai" class="tab-content px-4 pt-4">
+    <div class="flex items-center gap-3 mb-4 glass p-3 rounded-2xl shrink-0">
       <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 text-white rounded-full flex items-center justify-center text-2xl shadow-lg">🤖</div>
       <div>
         <h2 class="font-bold text-sm text-white" data-i18n="ai_title">دستیار هوشمند</h2>
@@ -103,7 +105,7 @@
         سلام! چطور می‌تونم کمک کنم؟
       </div>
     </div>
-    <div class="flex gap-2">
+    <div class="flex gap-2 shrink-0 pb-2">
       <input id="aiInput" data-i18n-placeholder="ai_placeholder" placeholder="نیاز خود را بنویسید..." class="flex-1 glass rounded-xl px-4 py-3 text-sm text-white outline-none focus:ring-2 focus:ring-purple-500">
       <button onclick="askAI()" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-6 rounded-xl font-bold shadow-lg shadow-purple-500/30"><i class="fa-solid fa-paper-plane"></i></button>
     </div>
@@ -181,65 +183,22 @@
 </div>
 
 <script>
-// ------------------ ترجمه ۱۰۰٪ کامل ------------------
+// ------------------ ترجمه ------------------
 const translations = {
-  fa: {
-    app_name: "بازارا", app_slogan: "کشف شهر، کشف بهترین‌ها", home_title: "شهرت را زندگی کن",
-    search_placeholder: "جستجوی مفهومی...", categories: "دسته‌بندی‌ها", all: "همه", discoveries: "کشف‌های امروز",
-    compare_btn: "مقایسه", radar: "رادار فرصت‌ها", ai_title: "دستیار هوشمند", ai_sub: "تطبیق هوشمند",
-    ai_welcome: "سلام! چطور می‌تونم کمک کنم؟", ai_placeholder: "نیاز خود را بنویسید...",
-    wallet_title: "کیف پول وفاداری", points: "امتیاز", user_title: "کاربر بازارا", user_level: "سطح: الماسی",
-    saved_title: "علاقه‌مندی‌ها", saved_empty: "لیست خالی است.",
-    nav_home: "خانه", nav_map: "نقشه", nav_ai: "دستیار", nav_feed: "کشف", nav_wallet: "کیف پول", nav_profile: "پروفایل",
-    compare_title: "مقایسه هوشمند", edit_profile: "ویرایش پروفایل", reserve: "رزرو / خرید", navigate: "مسیریابی",
-    trust: "اعتبار", views: "بازدید", rating: "امتیاز", reviews: "نظرات", ai_result: "پیشنهاد هوشمند",
-    city_tehran: "تهران", city_isfahan: "اصفهان", city_tabriz: "تبریز", city_shiraz: "شیراز", city_ahvaz: "اهواز"
-  },
-  en: {
-    app_name: "Bazara", app_slogan: "Discover the City", home_title: "Live the City",
-    search_placeholder: "Semantic Search...", categories: "Categories", all: "All", discoveries: "Discoveries",
-    compare_btn: "Compare", radar: "Opportunity Radar", ai_title: "AI Assistant", ai_sub: "Smart Matching",
-    ai_welcome: "Hello! How can I help you?", ai_placeholder: "Write your need...",
-    wallet_title: "Loyalty Wallet", points: "Points", user_title: "Bazara User", user_level: "Level: Diamond",
-    saved_title: "Favorites", saved_empty: "No favorites yet.",
-    nav_home: "Home", nav_map: "Map", nav_ai: "AI", nav_feed: "Feed", nav_wallet: "Wallet", nav_profile: "Profile",
-    compare_title: "Smart Compare", edit_profile: "Edit Profile", reserve: "Reserve / Buy", navigate: "Navigate",
-    trust: "Trust", views: "Views", rating: "Rating", reviews: "Reviews", ai_result: "AI Result",
-    city_tehran: "Tehran", city_isfahan: "Isfahan", city_tabriz: "Tabriz", city_shiraz: "Shiraz", city_ahvaz: "Ahvaz"
-  },
-  ar: {
-    app_name: "بازارا", app_slogan: "اكتشف المدينة", home_title: "عش المدينة",
-    search_placeholder: "البحث الدلالي...", categories: "الفئات", all: "الكل", discoveries: "اكتشافات",
-    compare_btn: "مقارنة", radar: "رادار الفرص", ai_title: "المساعد الذكي", ai_sub: "مطابقة ذكية",
-    ai_welcome: "مرحباً! كيف يمكنني المساعدة؟", ai_placeholder: "اكتب احتياجك...",
-    wallet_title: "محفظة الولاء", points: "نقاط", user_title: "مستخدم بازارا", user_level: "المستوى: الماسي",
-    saved_title: "المفضلة", saved_empty: "القائمة فارغة.",
-    nav_home: "الرئيسية", nav_map: "الخريطة", nav_ai: "المساعد", nav_feed: "اكتشف", nav_wallet: "المحفظة", nav_profile: "الملف",
-    compare_title: "مقارنة ذكية", edit_profile: "تعديل الملف", reserve: "حجز / شراء", navigate: "الملاحة",
-    trust: "ثقة", views: "مشاهدات", rating: "تقييم", reviews: "تعليقات", ai_result: "نتيجة الذكاء الاصطناعي",
-    city_tehran: "طهران", city_isfahan: "أصفهان", city_tabriz: "تبريز", city_shiraz: "شيراز", city_ahvaz: "الأحواز"
-  }
+  fa: { app_name: "بازارا", app_slogan: "کشف شهر", home_title: "شهرت را زندگی کن", search_placeholder: "جستجو...", categories: "دسته‌بندی‌ها", all: "همه", discoveries: "کشف‌ها", compare_btn: "مقایسه", radar: "رادار", ai_title: "دستیار", ai_sub: "تطبیق", ai_welcome: "سلام! چطور کمک کنم؟", ai_placeholder: "بنویسید...", wallet_title: "کیف پول", points: "امتیاز", user_title: "کاربر", user_level: "الماسی", saved_title: "علاقه‌مندی", saved_empty: "خالی", nav_home: "خانه", nav_map: "نقشه", nav_ai: "دستیار", nav_feed: "کشف", nav_wallet: "کیف پول", nav_profile: "پروفایل", compare_title: "مقایسه", edit_profile: "ویرایش", reserve: "رزرو", navigate: "مسیریابی", trust: "اعتبار", views: "بازدید", rating: "امتیاز", ai_result: "پیشنهاد", city_tehran: "تهران", city_isfahan: "اصفهان", city_tabriz: "تبریز", city_shiraz: "شیراز", city_ahvaz: "اهواز", not_found: "پیدا نشد." },
+  en: { app_name: "Bazara", app_slogan: "Discover", home_title: "Live the City", search_placeholder: "Search...", categories: "Categories", all: "All", discoveries: "Discoveries", compare_btn: "Compare", radar: "Radar", ai_title: "AI", ai_sub: "Match", ai_welcome: "Hello! How can I help?", ai_placeholder: "Write...", wallet_title: "Wallet", points: "Points", user_title: "User", user_level: "Diamond", saved_title: "Favorites", saved_empty: "Empty", nav_home: "Home", nav_map: "Map", nav_ai: "AI", nav_feed: "Feed", nav_wallet: "Wallet", nav_profile: "Profile", compare_title: "Compare", edit_profile: "Edit", reserve: "Reserve", navigate: "Navigate", trust: "Trust", views: "Views", rating: "Rating", ai_result: "AI Result", city_tehran: "Tehran", city_isfahan: "Isfahan", city_tabriz: "Tabriz", city_shiraz: "Shiraz", city_ahvaz: "Ahvaz", not_found: "Not found." },
+  ar: { app_name: "بازارا", app_slogan: "اكتشف", home_title: "عش المدينة", search_placeholder: "بحث...", categories: "الفئات", all: "الكل", discoveries: "اكتشافات", compare_btn: "مقارنة", radar: "رادار", ai_title: "المساعد", ai_sub: "مطابقة", ai_welcome: "مرحباً! كيف أساعد؟", ai_placeholder: "اكتب...", wallet_title: "محفظة", points: "نقاط", user_title: "مستخدم", user_level: "الماسي", saved_title: "المفضلة", saved_empty: "فارغ", nav_home: "الرئيسية", nav_map: "الخريطة", nav_ai: "المساعد", nav_feed: "اكتشف", nav_wallet: "المحفظة", nav_profile: "الملف", compare_title: "مقارنة", edit_profile: "تعديل", reserve: "حجز", navigate: "الملاحة", trust: "ثقة", views: "مشاهدات", rating: "تقييم", ai_result: "نتيجة", city_tehran: "طهران", city_isfahan: "أصفهان", city_tabriz: "تبريز", city_shiraz: "شيراز", city_ahvaz: "الأحواز", not_found: "غير موجود." }
 };
 
 let currentLang = 'fa';
 function changeLanguage(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
-  
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if(translations[lang][key]) el.textContent = translations[lang][key];
-  });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.getAttribute('data-i18n-placeholder');
-    if(translations[lang][key]) el.placeholder = translations[lang][key];
-  });
-
+  currentLang = lang; document.documentElement.lang = lang; document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const key = el.getAttribute('data-i18n'); if(translations[lang][key]) el.textContent = translations[lang][key]; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const key = el.getAttribute('data-i18n-placeholder'); if(translations[lang][key]) el.placeholder = translations[lang][key]; });
   renderHome(); 
 }
 
-// ------------------ 16 دسته‌بندی ------------------
+// ------------------ دسته‌بندی‌ها ------------------
 const CATS = [
   {id:'food', name:'رستوران', nameEn:'Food', nameAr:'طعام', icon:'fa-burger', color:'text-orange-400'},
   {id:'beauty', name:'آرایش', nameEn:'Beauty', nameAr:'تجميل', icon:'fa-scissors', color:'text-pink-400'},
@@ -259,32 +218,85 @@ const CATS = [
   {id:'agri', name:'کشاورزی', nameEn:'Agri', nameAr:'زراعة', icon:'fa-wheat-awn', color:'text-green-500'}
 ];
 
-// ------------------ دیتای واقع‌نما (بدون شماره و با عکس‌های متنوع) ------------------
-const BIZ = [
-  {id:1, name_fa:'کافه لمیز', name_en:'Lebiz Cafe', name_ar:'مقهى ليبز', city:'tehran', cat:'food', area:'زعفرانیه', lat:35.799, lng:51.415, rating:4.8, trust:98, price:'لوکس', desc_fa:'کافه دنج با فضای کار و قهوه تخصصی', desc_en:'Cozy cafe with workspace and specialty coffee', desc_ar:'مقهى مريح مع مساحة عمل وقهوة مختصة', img:'https://images.unsplash.com/photo-1497935586351-b67a49e012bf?w=600&h=800&fit=crop', plan:'premium'},
-  {id:2, name_fa:'رستوران شمشیری', name_en:'Shamshiri Restaurant', name_ar:'مطعم شمشيري', city:'tehran', cat:'food', area:'تجریش', lat:35.805, lng:51.433, rating:4.5, trust:92, price:'متوسط', desc_fa:'غذای سنتی ایرانی با کیفیت بالا', desc_en:'High quality traditional Iranian food', desc_ar:'طعام إيراني تقليدي عالي الجودة', img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&h=800&fit=crop', plan:'pro'},
-  {id:3, name_fa:'کلینیک نیکان', name_en:'Nikan Clinic', name_ar:'عيادة نيكان', city:'tehran', cat:'health', area:'سعادت آباد', lat:35.780, lng:51.380, rating:4.9, trust:99, price:'لوکس', desc_fa:'دندانپزشکی زیبایی و ایمپلنت', desc_en:'Cosmetic dentistry and implants', desc_ar:'طب أسنان تجميلي وزراعة', img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=800&fit=crop', plan:'premium'},
-  {id:4, name_fa:'کافه نادری', name_en:'Naderi Cafe', name_ar:'مقهى نادري', city:'tehran', cat:'food', area:'نادری', lat:35.690, lng:51.420, rating:4.7, trust:95, price:'اقتصادی', desc_fa:'کافه تاریخی و دنج تهران', desc_en:'Historical and cozy cafe in Tehran', desc_ar:'مقهى تاريخي ومريح في طهران', img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=800&fit=crop', plan:'free'},
-  {id:5, name_fa:'سالن زیبایی درسا', name_en:'Dorsa Beauty Salon', name_ar:'صالون دورسا للتجميل', city:'isfahan', cat:'beauty', area:'چهارباغ', lat:32.650, lng:51.670, rating:4.8, trust:96, price:'متوسط', desc_fa:'خدمات تخصصی زیبایی بانوان', desc_en:'Specialized women beauty services', desc_ar:'خدمات تجميل نسائية متخصصة', img:'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=800&fit=crop', plan:'pro'},
-  {id:6, name_fa:'کافه پل', name_en:'Pol Cafe', name_ar:'مقهى بول', city:'isfahan', cat:'food', area:'سی‌وسه‌پل', lat:32.640, lng:51.660, rating:4.6, trust:91, price:'اقتصادی', desc_fa:'کافه با منظره پل', desc_en:'Cafe with bridge view', desc_ar:'مقهى مع إطلالة على الجسر', img:'https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=600&h=800&fit=crop', plan:'free'},
-  {id:7, name_fa:'کافه نوت', name_en:'Note Cafe', name_ar:'مقهى نوت', city:'shiraz', cat:'food', area:'معالی‌آباد', lat:29.620, lng:52.480, rating:4.7, trust:94, price:'متوسط', desc_fa:'کافه دنج با فضای هنری', desc_en:'Cozy cafe with artistic vibe', desc_ar:'مقهى مريح بأجواء فنية', img:'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=600&h=800&fit=crop', plan:'premium'},
-  {id:8, name_fa:'رستوران هفت‌خوان', name_en:'Haft Khan Restaurant', name_ar:'مطعم هفت خوان', city:'shiraz', cat:'food', area:'قصردشت', lat:29.630, lng:52.510, rating:4.5, trust:90, price:'متوسط', desc_fa:'غذای سنتی شیرازی', desc_en:'Traditional Shirazi food', desc_ar:'طعام شيرازي تقليدي', img:'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=600&h=800&fit=crop', plan:'pro'},
-  {id:9, name_fa:'کافه باران', name_en:'Baran Cafe', name_ar:'مقهى باران', city:'tabriz', cat:'food', area:'ولیعصر', lat:38.070, lng:46.290, rating:4.6, trust:88, price:'اقتصادی', desc_fa:'فضای دنج برای مطالعه', desc_en:'Cozy space for study', desc_ar:'مساحة مريحة للدراسة', img:'https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=600&h=800&fit=crop', plan:'free'},
-  {id:10, name_fa:'تعمیرگاه آریا', name_en:'Aria Repair', name_ar:'ورشة آريا', city:'tabriz', cat:'auto', area:'ائل‌گلی', lat:38.050, lng:46.310, rating:4.7, trust:92, price:'متوسط', desc_fa:'تعمیرات تخصصی خودرو', desc_en:'Specialized car repairs', desc_ar:'إصلاحات سيارات متخصصة', img:'https://images.unsplash.com/photo-1613214149922-f1809c99c9a1?w=600&h=800&fit=crop', plan:'free'},
-  {id:11, name_fa:'کافه رود', name_en:'Rood Cafe', name_ar:'مقهى رود', city:'ahvaz', cat:'food', area:'کیانپارس', lat:31.320, lng:48.670, rating:4.4, trust:85, price:'اقتصادی', desc_fa:'کافه کنار رودخانه', desc_en:'Cafe by the river', desc_ar:'مقهى بجانب النهر', img:'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&h=800&fit=crop', plan:'free'},
-  {id:12, name_fa:'بوتیک آوا', name_en:'Ava Boutique', name_ar:'بوتيك آفا', city:'ahvaz', cat:'fashion', area:'زیتون', lat:31.310, lng:48.650, rating:4.5, trust:89, price:'متوسط', desc_fa:'لباس‌های مجلسی و شیک', desc_en:'Elegant party dresses', desc_ar:'فساتين حفلات أنيقة', img:'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&h=800&fit=crop', plan:'free'}
-];
+// ------------------ دیتاژنراتور هوشمند (پر کردن تمام دسته‌ها و شهرها) ------------------
+const baseNames = {
+  food: ['کافه لمیز', 'رستوران شمشیری', 'کافه نادری', 'پیتزا سیب', 'کافه نوت'],
+  beauty: ['سالن درسا', 'آرایشگاه رویال', 'کلینیک نیکان', 'سالن نیلا', 'آرایشگاه پریا'],
+  health: ['کلینیک آریا', 'دکتر محمدی', 'بیمارستان مهر', 'داروخانه شبانه‌روزی', 'دندانپزشکی پارس'],
+  auto: ['اتوسرویس برتر', 'تعمیرگاه پارس', 'کارواش نانو', 'دینام استارت', 'لاستیک فروشی'],
+  home: ['لوله‌کشی حرفه‌ای', 'برقکاری تخصصی', 'نجاری مدرن', 'تعمیرگاه لوازم', 'کابینت سازی'],
+  shop: ['سوپرمارکت رفاه', 'هایپراستار', 'میوه‌فروشی باغ', 'پروتئین شاپ', 'لبنیات سنتی'],
+  edu: ['آموزشگاه آکسفورد', 'کلاس کنکور', 'آموزشگاه موسیقی', 'کلاس نقاشی', 'زبانکده'],
+  sport: ['باشگاه آهن', 'استخر پوریا', 'باشگاه رزمی', 'پارک ورزشی', 'بدنسازی فیت'],
+  travel: ['آژانس مسافرتی', 'هتل بزرگ', 'اقامتگاه بومگردی', 'اجاره ماشین', 'تور گردشگری'],
+  tech: ['دیجی‌تک', 'موبایل سنتر', 'کامپیوتر پارس', 'تعمیرات لپ‌تاپ', 'فروشگاه گجت'],
+  pets: ['پت شاپ پری', 'پانسیون حیوانات', 'فروشگاه ماهی', 'پرنده فروشی', 'کلینیک دامپزشکی'],
+  fashion: ['بوتیک آوا', 'کفش فروشی', 'مانتو فروشی', 'بوتیک مردانه', 'پوشاک زری'],
+  art: ['گالری هنر', 'فروشگاه صنایع دستی', 'کارگاه سفال', 'استودیو عکاسی', 'طراحی گرافیک'],
+  legal: ['دفتر وکالت', 'مشاوره حقوقی', 'دفتر اسناد', 'حسابداری', 'مشاور مالی'],
+  realestate: ['مشاور املاک', 'بنگاه مسکن', 'سرمایه‌گذاری ملکی', 'پیش‌فروش', 'اجاره خانه'],
+  agri: ['گلخانه گیاهان', 'عمده فروشی میوه', 'تامین مرغ', 'کشاورزی مدرن', 'بذر و سم']
+};
+const categoryImages = {
+  food: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600&h=800&fit=crop',
+  beauty: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=600&h=800&fit=crop',
+  health: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=800&fit=crop',
+  auto: 'https://images.unsplash.com/photo-1613214149922-f1809c99c9a1?w=600&h=800&fit=crop',
+  home: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?w=600&h=800&fit=crop',
+  shop: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=600&h=800&fit=crop',
+  edu: 'https://images.unsplash.com/photo-1546410531-bb4caa6b424d?w=600&h=800&fit=crop',
+  sport: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600&h=800&fit=crop',
+  travel: 'https://images.unsplash.com/photo-1542314831-c6a4d1424b09?w=600&h=800&fit=crop',
+  tech: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600&h=800&fit=crop',
+  pets: 'https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&h=800&fit=crop',
+  fashion: 'https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=600&h=800&fit=crop',
+  art: 'https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=600&h=800&fit=crop',
+  legal: 'https://images.unsplash.com/photo-1589829085413-56de8ae18c73?w=600&h=800&fit=crop',
+  realestate: 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=800&fit=crop',
+  agri: 'https://images.unsplash.com/photo-1592982537447-7440770cbfc9?w=600&h=800&fit=crop'
+};
+const areas = {
+  tehran: ['زعفرانیه', 'تجریش', 'ولنجک', 'نیاوران', 'پونک'],
+  isfahan: ['چهارباغ', 'سی‌وسه‌پل', 'جلفا', 'مرداویج', 'خانه اصفهان'],
+  tabriz: ['ولیعصر', 'ائل‌گلی', 'باغمیشه', 'آبرسان', 'یاغچیان'],
+  shiraz: ['معالی‌آباد', 'قصردشت', 'زندیه', 'حافظیه', 'چمران'],
+  ahvaz: ['کیانپارس', 'زیتون', 'گلستان', 'امانیه', 'پادادشهر']
+};
 
-// برای شبیه‌سازی ۵۰ تا در هر شهر، اسم‌های واقعی رو تکرار می‌کنیم ولی با ID متفاوت (در دنیای واقعی از API میاد)
-const cities = ['tehran', 'isfahan', 'tabriz', 'shiraz', 'ahvaz'];
 const fullBIZ = [];
 let idc = 1;
+const cities = Object.keys(areas);
+
 cities.forEach(city => {
-  const cityData = BIZ.filter(b => b.city === city);
-  for(let i=0; i<50; i++) {
-    const template = cityData[i % cityData.length];
-    fullBIZ.push({ ...template, id: idc++, area: `${template.area} ${i%5 === 0 ? '' : i}` }); // اسم واقعی، آدرس متفاوت
-  }
+  CATS.forEach(cat => {
+    // برای هر دسته در هر شهر ۴ تا کسب و کار می‌سازیم (جمعا 320 کسب و کار)
+    for(let i=0; i<4; i++) {
+      const nameBase = baseNames[cat.id][i % baseNames[cat.id].length];
+      const area = areas[city][i % areas[city].length];
+      
+      // اسم‌ها رو با پسوند تنوع می‌بخشیم که تکراری نباشن
+      let suffix = i === 0 ? '' : i === 1 ? ' (شعبه ۲)' : i === 2 ? ' (مرکزی)' : ' (پردیس)';
+
+      fullBIZ.push({
+        id: idc++,
+        name_fa: `${nameBase}${suffix}`,
+        name_en: `${nameBase} ${city}`, 
+        name_ar: `${nameBase}`, 
+        city: city,
+        cat: cat.id,
+        area: area,
+        rating: (4 + Math.random()).toFixed(1),
+        trust: Math.floor(85 + Math.random()*15),
+        price: ['اقتصادی', 'متوسط', 'لوکس'][i%3],
+        desc_fa: `ارائه بهترین خدمات در دسته ${cat.name} با کیفیت تضمین شده در ${area}.`,
+        desc_en: `Best services in ${cat.nameEn} category.`,
+        desc_ar: `أفضل الخدمات في فئة ${cat.nameAr}.`,
+        img: categoryImages[cat.id] || categoryImages.food,
+        plan: i === 0 ? 'premium' : 'free',
+        lat: 35.7 + (Math.random()*0.2), lng: 51.4 + (Math.random()*0.2)
+      });
+    }
+  });
 });
 
 let savedBiz = JSON.parse(localStorage.getItem('savedBiz')) || [];
@@ -292,13 +304,12 @@ let walletScore = parseInt(localStorage.getItem('walletScore')) || 0;
 let compareList = [];
 let selectedCat = 'all';
 
-// ------------------ توابع اصلی ------------------
+// ------------------ توابع ------------------
 function switchTab(tabId, btn) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.getElementById('tab-' + tabId).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(el => { el.classList.remove('text-purple-400'); el.classList.add('text-neutral-400'); });
   btn.classList.remove('text-neutral-400'); btn.classList.add('text-purple-400');
-  
   if (tabId === 'map') initMap();
   if (tabId === 'profile') renderProfile();
   if (tabId === 'feed') renderFeed();
@@ -315,9 +326,7 @@ function renderHome() {
   const q = document.getElementById('searchInput').value.trim().toLowerCase();
   
   document.getElementById('cats-grid').innerHTML = CATS.map(c => {
-    let cName = c.name;
-    if(currentLang==='en') cName = c.nameEn;
-    if(currentLang==='ar') cName = c.nameAr;
+    let cName = c.name; if(currentLang==='en') cName = c.nameEn; if(currentLang==='ar') cName = c.nameAr;
     return `
     <button onclick="selectedCat='${c.id}'; renderHome()" class="flex flex-col items-center gap-1 glass rounded-2xl p-2 shadow-sm ${selectedCat===c.id?'ring-2 ring-purple-500 bg-purple-500/20':''}">
       <i class="fa-solid ${c.icon} text-xl ${c.color}"></i>
@@ -330,27 +339,32 @@ function renderHome() {
   if (q) items = items.filter(b => (getLangText(b, 'name')+getLangText(b, 'desc')+b.area).toLowerCase().includes(q));
   
   if(selectedCat === 'all') document.getElementById('home-title').textContent = translations[currentLang].discoveries;
+  else document.getElementById('home-title').textContent = CATS.find(c=>c.id===selectedCat)[currentLang==='en'?'nameEn':currentLang==='ar'?'nameAr':'name'];
 
-  document.getElementById('biz-list').innerHTML = items.slice(0, 15).map(b => `
-    <div class="glass rounded-2xl overflow-hidden relative ${b.plan==='premium'?'border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]':''} mb-4">
-      <div class="h-48 relative">
-        <img src="${b.img}" class="w-full h-full object-cover" onclick="openDetail(${b.id})">
-        <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
-        <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] px-2 py-1 rounded-full border border-emerald-500/50">
-          <i class="fa-solid fa-shield-check text-emerald-400 ml-1"></i> ${translations[currentLang].trust}: ${b.trust}%
+  if(items.length === 0) {
+      document.getElementById('biz-list').innerHTML = `<div class="text-center py-10 text-neutral-500 text-sm">موردی یافت نشد.</div>`;
+  } else {
+      document.getElementById('biz-list').innerHTML = items.slice(0, 15).map(b => `
+        <div class="glass rounded-2xl overflow-hidden relative ${b.plan==='premium'?'border border-amber-500/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]':''} mb-4">
+          <div class="h-48 relative">
+            <img src="${b.img}" class="w-full h-full object-cover" onclick="openDetail(${b.id})">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 to-transparent"></div>
+            <div class="absolute top-3 right-3 bg-black/60 backdrop-blur text-white text-[10px] px-2 py-1 rounded-full border border-emerald-500/50">
+              <i class="fa-solid fa-shield-check text-emerald-400 ml-1"></i> ${translations[currentLang].trust}: ${b.trust}%
+            </div>
+            <div class="absolute bottom-3 right-3">
+              <h3 class="font-bold text-lg text-white">${getLangText(b, 'name')}</h3>
+              <p class="text-[11px] text-neutral-300">${b.area} · ${b.price}</p>
+            </div>
+          </div>
+          <div class="p-3 flex justify-between items-center bg-[#0f172a]/80">
+            <button onclick="toggleCompare(${b.id})" class="w-8 h-8 rounded-lg flex items-center justify-center border ${compareList.includes(b.id)?'bg-amber-500 text-white border-amber-500':'bg-neutral-800 text-neutral-400 border-neutral-700'}"><i class="fa-solid fa-scale-balanced text-sm"></i></button>
+            <button onclick="toggleSave(${b.id})" class="w-8 h-8 rounded-lg flex items-center justify-center border ${savedBiz.includes(b.id)?'bg-red-500 text-white border-red-500':'bg-neutral-800 text-neutral-400 border-neutral-700'}"><i class="fa-solid fa-heart text-sm"></i></button>
+            <button onclick="openDetail(${b.id})" class="bg-purple-600 text-white px-3 py-1 rounded-lg text-xs font-bold shadow-lg shadow-purple-500/30">Profile</button>
+          </div>
         </div>
-        <div class="absolute bottom-3 right-3">
-          <h3 class="font-bold text-lg text-white">${getLangText(b, 'name')}</h3>
-          <p class="text-[11px] text-neutral-300">${b.area} · ${b.price}</p>
-        </div>
-      </div>
-      <div class="p-3 flex justify-between items-center bg-[#0f172a]/80">
-        <button onclick="toggleCompare(${b.id})" class="w-8 h-8 rounded-lg flex items-center justify-center border ${compareList.includes(b.id)?'bg-amber-500 text-white border-amber-500':'bg-neutral-800 text-neutral-400 border-neutral-700'}"><i class="fa-solid fa-scale-balanced text-sm"></i></button>
-        <button onclick="toggleSave(${b.id})" class="w-8 h-8 rounded-lg flex items-center justify-center border ${savedBiz.includes(b.id)?'bg-red-500 text-white border-red-500':'bg-neutral-800 text-neutral-400 border-neutral-700'}"><i class="fa-solid fa-heart text-sm"></i></button>
-        <button onclick="openDetail(${b.id})" class="bg-purple-600 text-white px-3 py-1 rounded-lg text-xs font-bold shadow-lg shadow-purple-500/30">Profile</button>
-      </div>
-    </div>
-  `).join('');
+      `).join('');
+  }
 
   const btn = document.getElementById('compare-btn');
   if (compareList.length >= 2) { btn.classList.remove('hidden'); btn.textContent = `${translations[currentLang].compare_btn} (${compareList.length})`; } 
@@ -359,7 +373,6 @@ function renderHome() {
 
 function resetCat(){ selectedCat = 'all'; renderHome(); }
 
-// ------------------ پروفایل با ترجمه کامل ------------------
 function openDetail(id) {
   const b = fullBIZ.find(x => x.id === id);
   document.getElementById('detailBody').innerHTML = `
@@ -372,25 +385,20 @@ function openDetail(id) {
         <img src="${b.img}" class="profile-avatar">
         <button onclick="showToast('Server Needed')" class="bg-purple-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold shadow-lg mb-2">${translations[currentLang].edit_profile}</button>
       </div>
-      
       <div class="mt-3">
         <h2 class="font-bold text-xl text-white flex items-center gap-2">${getLangText(b, 'name')} <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i></h2>
         <p class="text-xs text-purple-300 mt-1">${b.area} · ${b.price}</p>
       </div>
-
       <div class="flex gap-6 mt-4 mb-4 text-sm text-white">
         <div><span class="font-bold">${b.rating}</span> <span class="text-neutral-400 text-xs">${translations[currentLang].rating}</span></div>
         <div><span class="font-bold">${b.trust}%</span> <span class="text-neutral-400 text-xs">${translations[currentLang].trust}</span></div>
         <div><span class="font-bold">1.2k</span> <span class="text-neutral-400 text-xs">${translations[currentLang].views}</span></div>
       </div>
-
       <p class="text-sm text-neutral-300 mb-4">${getLangText(b, 'desc')}</p>
-
       <div class="grid-gallery rounded-xl overflow-hidden mb-4 border border-neutral-800">
         <img src="${b.img}"><img src="${b.img}"><img src="${b.img}">
         <img src="${b.img}"><img src="${b.img}"><img src="${b.img}">
       </div>
-
       <div class="grid grid-cols-2 gap-2">
         <button onclick="showToast('Gateway')" class="bg-emerald-600 text-white py-3 rounded-xl font-bold text-sm"><i class="fa-solid fa-calendar-check ml-1"></i> ${translations[currentLang].reserve}</button>
         <button onclick="showToast('Google Maps')" class="bg-blue-600 text-white py-3 rounded-xl font-bold text-sm"><i class="fa-solid fa-map-location-dot ml-1"></i> ${translations[currentLang].navigate}</button>
@@ -401,7 +409,6 @@ function openDetail(id) {
 }
 function closeDetail() { document.getElementById('detailModal').classList.add('hidden'); document.getElementById('detailModal').classList.remove('flex'); }
 
-// ------------------ بقیه توابع ------------------
 function toggleSave(id) {
   if (savedBiz.includes(id)) { savedBiz = savedBiz.filter(x => x !== id); walletScore = Math.max(0, walletScore - 10); } 
   else { savedBiz.push(id); walletScore += 10; }
@@ -470,12 +477,41 @@ function renderFeed() {
 }
 
 function askAI() {
-  const input = document.getElementById('aiInput').value.trim(); if (!input) return;
+  const input = document.getElementById('aiInput').value.trim().toLowerCase(); 
+  if (!input) return;
   const chatBox = document.getElementById('chat-box');
   chatBox.innerHTML += `<div class="bg-purple-600 text-white p-3 rounded-2xl rounded-tl-none text-sm self-end max-w-[85%]">${input}</div>`;
   document.getElementById('aiInput').value = ''; chatBox.scrollTop = chatBox.scrollHeight;
+  
   setTimeout(() => {
-    chatBox.innerHTML += `<div class="bg-indigo-900/50 border border-indigo-500/30 text-indigo-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">${translations[currentLang].ai_result}:<br><button onclick="openDetail(1)" class="mt-2 text-xs bg-indigo-600 text-white p-1.5 rounded border border-indigo-400">${getLangText(fullBIZ[0], 'name')} (98%)</button></div>`;
+    let matched = fullBIZ.filter(b => {
+      const name = getLangText(b, 'name').toLowerCase();
+      const desc = getLangText(b, 'desc').toLowerCase();
+      return name.includes(input) || desc.includes(input);
+    });
+
+    if (matched.length === 0) {
+       if (input.includes('باشگاه') || input.includes('ورزش') || input.includes('تناسب')) matched = fullBIZ.filter(b => b.cat === 'sport');
+       else if (input.includes('کافه') || input.includes('رستوران') || input.includes('غذا')) matched = fullBIZ.filter(b => b.cat === 'food');
+       else if (input.includes('آرایش') || input.includes('زیبایی') || input.includes('سالن')) matched = fullBIZ.filter(b => b.cat === 'beauty');
+       else if (input.includes('پزشک') || input.includes('دندان') || input.includes('کلینیک')) matched = fullBIZ.filter(b => b.cat === 'health');
+       else if (input.includes('خودرو') || input.includes('ماشین')) matched = fullBIZ.filter(b => b.cat === 'auto');
+       else if (input.includes('تکنولوژی') || input.includes('لپ تاپ') || input.includes('موبایل')) matched = fullBIZ.filter(b => b.cat === 'tech');
+    }
+
+    let responseHtml = "";
+    if (matched.length > 0) {
+        const best = matched[0];
+        responseHtml = `${translations[currentLang].ai_result}:<br>
+        <button onclick="openDetail(${best.id})" class="mt-2 text-xs bg-indigo-600 text-white p-2 rounded-lg border border-indigo-400 w-full text-right flex items-center justify-between">
+            <span>${getLangText(best, 'name')}</span>
+            <span>${best.rating}⭐</span>
+        </button>`;
+    } else {
+        responseHtml = translations[currentLang].not_found;
+    }
+
+    chatBox.innerHTML += `<div class="bg-indigo-900/50 border border-indigo-500/30 text-indigo-100 p-3 rounded-2xl rounded-tr-none text-sm self-start max-w-[85%]">${responseHtml}</div>`;
     chatBox.scrollTop = chatBox.scrollHeight;
   }, 800);
 }
